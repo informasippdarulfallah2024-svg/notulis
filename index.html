@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A3D2E">
+<title>Notulis Rapat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g9:#0A3D2E; --g7:#0F6B4F; --g6:#157A5B; --g1:#E3F1EA; --g0:#F2F8F5;
+  --amber:#9A6408; --amb1:#FBF0D9; --red:#B3261E; --red1:#FCE8E6; --blue:#1F5FA8; --blue1:#E5EEF9;
+  --ink:#17231E; --ink2:#52625A; --line:#DCE4E0; --bg:#F4F6F5; --card:#fff;
+  --r:14px; --sh:0 1px 2px rgba(10,61,46,.06),0 6px 18px rgba(10,61,46,.07);
+  --appw:780px; --pad:clamp(12px,3.4vw,28px);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+body{min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.25}
+a{color:var(--g7)}
+.app{max-width:var(--appw);margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.wrap{padding:var(--pad)}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.row.sp{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.hide{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--g9);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;align-items:center;gap:8px;min-height:58px}
+.top .tt{flex:1;min-width:0}
+.top .tt b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tt span{display:block;font-size:12px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.ib:active{background:rgba(255,255,255,.14)}
+.top .ib{color:#fff}
+
+/* buttons */
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--g7);background:var(--g7);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.g{background:#fff;color:var(--g7)}
+.btn.d{background:#fff;color:var(--red);border-color:var(--red)}
+.btn.dd{background:var(--red);border-color:var(--red)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px;white-space:nowrap}
+.btn.block{width:100%}
+.btn.am{background:var(--amber);border-color:var(--amber)}
+
+/* forms */
+.fld{margin-bottom:14px}
+.fld>label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.in,select.in,textarea.in{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none}
+textarea.in{resize:vertical;min-height:88px;line-height:1.5}
+.in:focus{border-color:var(--g6);box-shadow:0 0 0 3px rgba(21,122,91,.16)}
+.hint{font-size:12px;color:var(--ink2);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:8px}
+.rc{display:block;width:100%;text-align:left;border:0;cursor:pointer}
+.rc .jd{font-weight:700;font-size:15px;margin-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--g1);color:var(--g7)}
+.chip.draft{background:#EEF0EF;color:#55635C}
+.chip.merekam{background:var(--amb1);color:var(--amber)}
+.chip.siap{background:var(--blue1);color:var(--blue)}
+.chip.selesai{background:var(--g1);color:var(--g7)}
+.chip.red{background:var(--red1);color:var(--red)}
+.fab{position:fixed;right:max(16px,calc(50% - var(--appw)/2 + 16px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;box-shadow:0 8px 22px rgba(15,107,79,.4);border-radius:99px;min-height:54px;padding:0 22px}
+.empty{text-align:center;color:var(--ink2);padding:36px 12px}
+.empty svg{width:44px;height:44px;opacity:.4;margin-bottom:8px}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:18;background:#fff;border-top:1px solid var(--line);display:flex;max-width:var(--appw);margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:transparent;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--ink2);cursor:pointer;position:relative}
+.tabs button.on{color:var(--g7)}
+.tabs button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--g7)}
+.tabs .dot{position:absolute;top:5px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--amber);border:2px solid #fff}
+.tabs .dot.rec{background:var(--red);animation:pulse 1.2s infinite}
+
+/* banner rec */
+.recbar{background:var(--red);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;cursor:pointer}
+.recbar i{width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.warn{background:var(--amb1);color:#6e4806;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.warn.red{background:var(--red1);color:#7a1812}
+.ok{background:var(--g1);color:var(--g9);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+
+/* perekam */
+.recwrap{text-align:center;padding:10px 0 4px}
+.timer{font-size:44px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.recbtn{width:132px;height:132px;border-radius:50%;border:0;background:var(--g7);color:#fff;display:inline-grid;place-items:center;box-shadow:0 10px 28px rgba(15,107,79,.4);cursor:pointer;position:relative}
+.recbtn svg{width:48px;height:48px}
+.recbtn.on{background:var(--red);box-shadow:0 10px 28px rgba(179,38,30,.4)}
+.recbtn.on::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid rgba(179,38,30,.35);animation:ring 1.6s infinite}
+@keyframes ring{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.meter{height:10px;border-radius:99px;background:var(--g1);overflow:hidden;max-width:320px;margin:12px auto 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fa57a,#d9a21b 75%,#d9453b);transition:width .08s linear}
+.recctl{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat div{background:var(--g0);border-radius:12px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:20px;line-height:1.1}
+.stat span{font-size:11px;color:var(--ink2)}
+.stat .bad b{color:var(--red)}
+
+/* hadir */
+.pr{padding:10px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr .nm{font-weight:600}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.seg4 button{min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--ink2);cursor:pointer}
+.seg4 button.on.hadir{background:var(--g7);border-color:var(--g7);color:#fff}
+.seg4 button.on.izin{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg4 button.on.sakit{background:var(--amber);border-color:var(--amber);color:#fff}
+.seg4 button.on.alfa{background:var(--red);border-color:var(--red);color:#fff}
+.sum{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+
+/* foto */
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fc{background:#fff;border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.fc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--g1)}
+.fc .b{padding:8px}
+.fc .in{min-height:40px;font-size:14px;padding:6px 10px}
+.fc .acts{display:flex;justify-content:space-between;margin-top:6px}
+.fc .acts>div{display:flex;gap:6px}
+.fc .acts button{border:0;background:var(--g0);border-radius:9px;width:38px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--ink2)}
+
+/* transkrip */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.fchip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
+.fchip.on{background:var(--g9);border-color:var(--g9);color:#fff}
+.seg{background:#fff;border-radius:12px;border-left:5px solid var(--g6);box-shadow:var(--sh);padding:10px 12px;margin-bottom:10px}
+.seg.sisipan{border-left-color:#D9A21B;background:#FFFBF1}
+.seg.tidak_jelas{border-left-color:#9AA6A0;background:#F6F7F7}
+.seg .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.seg .t{font-size:12px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.seg .spk{border:0;background:var(--g1);color:var(--g9);border-radius:8px;padding:3px 9px;font-weight:700;font-size:12px;cursor:pointer}
+.seg .kat{border:0;border-radius:8px;padding:3px 9px;font-weight:700;font-size:11px;cursor:pointer;background:var(--g7);color:#fff}
+.seg.sisipan .kat{background:var(--amber)}
+.seg.tidak_jelas .kat{background:#6b7872}
+.seg .sa{margin-left:auto;display:flex;gap:4px}
+.seg .sa button{border:0;background:transparent;color:var(--ink2);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.seg textarea{width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;margin:0 -6px;font-size:15px;line-height:1.55;resize:none;outline:none;min-height:30px;overflow:hidden}
+.seg textarea:focus{border-color:var(--g6);background:#fff}
+.seg .why{font-size:12px;color:var(--amber);margin-top:2px}
+
+/* notulen editor */
+.sec{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
+.sec>h4{margin:0 0 8px;font-size:14px;color:var(--g9)}
+.trow{display:grid;grid-template-columns:1fr;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
+
+/* progress */
+.prog{height:10px;background:var(--g1);border-radius:99px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--g7);width:0;transition:width .3s}
+.steps{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.steps li{padding:4px 0;display:flex;gap:8px;align-items:flex-start}
+.steps li.done{color:var(--g7)}
+.steps li.cur{font-weight:700}
+.steps li.err{color:var(--red)}
+
+/* dialog */
+.dlg-back{position:fixed;inset:0;background:rgba(10,30,22,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.dlg{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .18s ease-out}
+@media(min-width:640px){.dlg-back{align-items:center}.dlg{border-radius:20px}}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.dlg h3{font-size:17px;margin-bottom:12px}
+.dlg .acts{display:flex;gap:10px;margin-top:14px}
+.dlg .acts .btn{flex:1}
+.menu .btn{width:100%;justify-content:flex-start;margin-bottom:8px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--g9);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:80;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.err{background:var(--red)}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.78);z-index:70;display:grid;place-items:center;text-align:center;padding:20px}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--g1);border-top-color:var(--g7);animation:sp 0.8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--g9),#13573f 60%,#1a6c4f)}
+.login .box{background:#fff;border-radius:20px;padding:24px 20px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.login .logo{width:60px;height:60px;border-radius:18px;background:var(--g1);display:grid;place-items:center;color:var(--g7);margin:0 auto 12px}
+.login .logo svg{width:32px;height:32px}
+.login h1{text-align:center;font-size:21px}
+.login p{text-align:center;margin:4px 0 18px}
+.logoprev{max-height:70px;max-width:160px;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff}
+.kv{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv span:first-child{color:var(--ink2);min-width:110px}
+
+
+/* ============ RESPONSIF PENUH: HP, tablet, laptop, desktop, layar lebar ============ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,video,canvas{max-width:100%}
+:focus-visible{outline:3px solid rgba(15,107,79,.45);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{box-shadow:0 0 0 100vmax var(--g9);clip-path:inset(0 -100vmax)}
+.cgrid{display:grid;grid-template-columns:1fr;gap:12px}
+.cgrid>.card{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px 14px;display:flex;flex-direction:column}
+.kpi b{font-size:24px;font-weight:800;color:var(--g7);line-height:1.1}
+.kpi span{font-size:12px;color:var(--ink2);font-weight:600;margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.fchip.on{background:var(--g7);border-color:var(--g7);color:#fff}
+.wrap.g2,.wrap.narrow{display:block}
+.wrap.narrow{max-width:900px;margin-inline:auto}
+@media (hover:hover){.card.rc{transition:transform .15s,box-shadow .15s}.card.rc:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,61,46,.14)}.btn:hover{filter:brightness(1.07)}.fchip:hover{border-color:var(--g7)}.tabs button:hover{color:var(--g7)}}
+
+/* Tablet kecil / HP besar */
+@media (min-width:600px){
+  :root{--appw:960px}
+  body{font-size:16px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .cgrid{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:repeat(3,1fr)}
+  .two{gap:14px}
+  .toast{bottom:calc(30px + env(safe-area-inset-bottom))}
+  .tabs{border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(10,61,46,.08)}
+  .tabs button{flex-direction:row;justify-content:center;gap:8px;font-size:13px;padding:13px 4px}
+  .tabs button.on::before{left:14%;right:14%}
+  .tabs .dot{right:calc(50% - 46px);top:9px}
+  .wrap.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .wrap.g2>.card{margin:0}
+  .wrap.g2>:not(.card){grid-column:1/-1}
+}
+
+/* Laptop & desktop: panel samping + konten lebar */
+@media (min-width:1024px){
+  :root{--appw:1320px}
+  body{font-size:16.5px}
+  .app{padding-bottom:40px}
+  .cgrid{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:repeat(4,1fr)}
+  .top{min-height:64px;padding-inline:20px}
+  .top .tt b{font-size:18px}
+  .fab{bottom:28px}
+  .toast{bottom:32px}
+  .app.v-rapat{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-areas:"top top" "rec rec" "nav main";grid-template-rows:auto auto 1fr;align-items:start}
+  .app.v-rapat>.top{grid-area:top}
+  .app.v-rapat>#recbarSlot{grid-area:rec}
+  .app.v-rapat>#tabc{grid-area:main;max-width:1040px;width:100%}
+  .app.v-rapat>#tabsSlot{grid-area:nav;position:sticky;top:76px;padding:20px 0 0 20px}
+  .app.v-rapat .tabs{position:static;flex-direction:column;max-width:none;margin:0;border:0;border-radius:16px;background:#fff;box-shadow:var(--sh);padding:8px}
+  .app.v-rapat .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:13px 16px;border-radius:12px;text-align:left}
+  .app.v-rapat .tabs button.on{background:var(--g1)}
+  .app.v-rapat .tabs button.on::before{top:12px;bottom:12px;left:0;right:auto;width:4px;height:auto;border-radius:0 4px 4px 0}
+  .app.v-rapat .tabs .dot{top:50%;right:14px;transform:translateY(-50%)}
+  .app.v-rapat .tabs .dot.rec{animation:pulse 1.2s infinite}
+  /* tab Rekam: pencatat di kiri, status & tips di kanan */
+  #tabc.t-rekam{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+  #tabc.t-rekam>.card{margin:0}
+  #tabc.t-rekam>.warn{grid-column:1/-1}
+  #tabc.t-rekam>.card:first-of-type,#tabc.t-rekam>.warn+.card{grid-row:span 3}
+  .timer{font-size:56px}
+  .wrap.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dlg{max-width:620px}
+  .login .box{max-width:440px;padding:32px 28px}
+}
+
+/* Layar sangat lebar / TV / monitor besar */
+@media (min-width:1600px){
+  :root{--appw:1560px}
+  body{font-size:17.5px}
+  .cgrid{grid-template-columns:repeat(4,1fr)}
+  .app.v-rapat{grid-template-columns:280px minmax(0,1fr)}
+  .app.v-rapat>#tabc{max-width:1200px}
+  .wrap.g2{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* HP dilandaskan (tinggi layar kecil) */
+@media (max-height:520px) and (orientation:landscape) and (max-width:1023px){
+  .top{min-height:46px;padding-block:calc(4px + env(safe-area-inset-top)) 4px}
+  .ib{width:38px;height:38px}
+  .tabs button{flex-direction:row;gap:6px;padding:7px 2px;font-size:12px}
+  .app{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+  .timer{font-size:34px;margin:2px 0}
+  .recbtn{transform:scale(.8);margin:-8px 0}
+  #tabc.t-rekam{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  #tabc.t-rekam>.card{margin:0}
+  #tabc.t-rekam>.warn{grid-column:1/-1}
+  .dlg{max-height:96dvh}
+  .toast{bottom:calc(58px + env(safe-area-inset-bottom))}
+  .wrap{padding-inline:max(var(--pad),env(safe-area-inset-left))}
+}
+/* HP sangat kecil */
+@media (max-width:360px){
+  body{font-size:14px}
+  .timer{font-size:38px}
+  .kpi b{font-size:20px}
+  .btn{padding:0 12px}
+  .seg4{gap:4px}
+}
+/* Notch / sisi aman */
+@supports (padding:max(0px)){.app{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+/* Cetak halaman */
+@media print{.tabs,.fab,.top,.toast{display:none!important}.app{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="hidden" hidden>
+<input type="file" id="fotoCam" accept="image/*" capture="environment">
+<input type="file" id="fotoGal" accept="image/*" multiple>
+<input type="file" id="audCap" accept="audio/*" capture="microphone">
+<input type="file" id="audImp" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac,.opus">
+<input type="file" id="logoIn" accept="image/png,image/jpeg">
+</div>
+<script>
+'use strict';
+/* =====================================================================
+   NOTULIS RAPAT — antarmuka
+   Bagian 1: utilitas, API, dialog, login, beranda, pengaturan
+   ===================================================================== */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function debounce(fn, ms) { let t; return function () { const a = arguments, c = this; clearTimeout(t); t = setTimeout(() => fn.apply(c, a), ms); }; }
+function mmss(sec) {
+  sec = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60, p = n => String(n).padStart(2, '0');
+  return (h ? h + ':' : '') + p(m) + ':' + p(s);
+}
+const BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const HRI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+function fmtTgl(iso, hari) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return iso || '';
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return (hari ? HRI[d.getDay()] + ', ' : '') + (+m[3]) + ' ' + BLN[+m[2] - 1] + ' ' + m[1];
+}
+function todayISO() { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function nowHM() { const d = new Date(), p = n => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()); }
+const STATUS_LBL = { draft: 'Draf', merekam: 'Perekaman', siap: 'Notulen siap', selesai: 'Dokumen jadi' };
+
+/* ---------- ikon ---------- */
+const ICO = {
+  back: '<polyline points="15 18 9 12 15 6"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+  camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+  more: '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
+  pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+  stop: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  up: '<polyline points="18 15 12 9 6 15"/>',
+  down: '<polyline points="6 9 12 15 18 9"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  plus2: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  file: '<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>'
+};
+function ico(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICO[n] || '') + '</svg>'; }
+
+/* ---------- status aplikasi ---------- */
+const S = {
+  token: null, user: null, lembaga: 'Notulis Rapat', view: 'login', list: [], q: '',
+  rid: null, R: null, P: [], F: [], REK: {}, tab: 'rekam', thumbs: {},
+  seg: null, segFilter: 'semua', segQ: '', segLimit: 120,
+  notulen: null, hasil: null, settings: null, master: null, susun: null
+};
+// Mode: dalam Apps Script (google.script.run) atau di hosting lain (GitHub Pages) lewat fetch ke Web App
+const IN_GAS = !!(window.google && google.script && google.script.run);
+const API_URL = (window.API_URL || '').trim();   // opsional: isi alamat /exec agar tidak perlu diketik di layar sambung
+function apiUrl() { let u = API_URL; try { u = u || localStorage.getItem('apiurl') || ''; } catch (e) { /* abaikan */ } return u; }
+function kv() { try { return IN_GAS ? sessionStorage : localStorage; } catch (e) { return null; } }
+function store(k, v) { try { const m = kv(); if (!m) return; if (v == null) m.removeItem(k); else m.setItem(k, v); } catch (e) { /* abaikan */ } }
+function load(k) { try { const m = kv(); return m ? m.getItem(k) : null; } catch (e) { return null; } }
+
+/* ---------- panggilan ke server ---------- */
+function api(method, payload) {
+  if (!IN_GAS) return apiFetch(method, payload);
+  return new Promise((resolve, reject) => {
+    google.script.run
+      .withSuccessHandler(r => handleRes(r, resolve, reject))
+      .withFailureHandler(e => { const x = new Error('Koneksi bermasalah. ' + (e && e.message || '')); x.net = true; reject(x); })
+      .rpc(method, S.token, payload || {});
+  });
+}
+function handleRes(r, resolve, reject) {
+  if (r && r.ok) return resolve(r.data);
+  const e = new Error((r && r.msg) || 'Gagal memproses.');
+  e.auth = !!(r && r.auth);
+  if (e.auth) authLost();
+  reject(e);
+}
+async function apiFetch(method, payload) {
+  const url = apiUrl();
+  if (!url) { const e = new Error('Alamat server belum diatur.'); e.noUrl = true; throw e; }
+  let res;
+  try {
+    // text/plain = "simple request": tidak memicu preflight CORS yang tidak didukung Apps Script
+    res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ method: method, token: S.token, payload: payload || {} }), redirect: 'follow' });
+  } catch (e) { const x = new Error('Koneksi ke server bermasalah. Periksa internet dan alamat server.'); x.net = true; throw x; }
+  let r;
+  try { r = await res.json(); } catch (e) { const x = new Error('Server tidak membalas dengan benar. Pastikan alamat berakhiran /exec dan akses deployment "Anyone".'); x.net = true; throw x; }
+  return new Promise((resolve, reject) => handleRes(r, resolve, reject));
+}
+async function retry(fn, tries) {
+  tries = tries || 3;
+  let last;
+  for (let i = 1; i <= tries; i++) {
+    try { return await fn(); } catch (e) {
+      last = e;
+      if (e.auth) throw e;
+      if (i < tries) await sleep(i * 3000);
+    }
+  }
+  throw last;
+}
+function authLost() {
+  if (!S.token) return;
+  S.token = null; store('tk', null);
+  if (Rec && Rec.state !== 'idle') toast('Sesi berakhir, rekaman tetap berjalan. Masuk lagi untuk melanjutkan pengiriman.', true);
+  go('login', { loginMsg: 'Sesi berakhir. Silakan masuk kembali.' });
+}
+
+/* ---------- toast, sibuk, dialog ---------- */
+let toastT;
+function toast(msg, err) {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.className = 'toast' + (err ? ' err' : '');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { t.hidden = true; }, err ? 6000 : 2600);
+}
+function busy(msg) {
+  unbusy();
+  const d = document.createElement('div');
+  d.className = 'busy'; d.id = 'busy';
+  d.innerHTML = '<div><div class="spin"></div><b>' + esc(msg || 'Memproses…') + '</b><div class="small muted" id="busySub" style="margin-top:6px"></div></div>';
+  document.body.appendChild(d);
+}
+function busySub(t) { const e = $('#busySub'); if (e) e.textContent = t; }
+function unbusy() { const d = $('#busy'); if (d) d.remove(); }
+
+function dialog(html, opt) {
+  closeDialog();
+  const b = document.createElement('div');
+  b.className = 'dlg-back'; b.id = 'dlg';
+  b.innerHTML = '<div class="dlg" role="dialog" aria-modal="true">' + html + '</div>';
+  if (!(opt && opt.lock)) b.addEventListener('mousedown', e => { if (e.target === b) closeDialog(); });
+  document.body.appendChild(b);
+  const f = $('input,textarea,select', b);
+  if (f && !(opt && opt.noFocus)) setTimeout(() => f.focus(), 60);
+  return b;
+}
+function closeDialog() { const d = $('#dlg'); if (d) d.remove(); }
+function confirmBox(msg, okLabel, danger) {
+  return new Promise(res => {
+    dialog('<h3>Konfirmasi</h3><p style="margin:0 0 4px">' + esc(msg) + '</p><div class="acts"><button class="btn g" id="cNo">Batal</button><button class="btn ' + (danger ? 'dd' : '') + '" id="cYes">' + esc(okLabel || 'Ya, lanjutkan') + '</button></div>', { noFocus: true });
+    $('#cNo').onclick = () => { closeDialog(); res(false); };
+    $('#cYes').onclick = () => { closeDialog(); res(true); };
+  });
+}
+function promptBox(title, fields, okLabel) {
+  // fields: [{id,label,value,type,placeholder,area}]
+  return new Promise(res => {
+    const body = fields.map(f => '<div class="fld"><label>' + esc(f.label) + '</label>' +
+      (f.area ? '<textarea class="in" id="pf_' + f.id + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(f.value || '') + '</textarea>'
+        : '<input class="in" id="pf_' + f.id + '" type="' + (f.type || 'text') + '" value="' + esc(f.value || '') + '" placeholder="' + esc(f.placeholder || '') + '" autocomplete="off">') + '</div>').join('');
+    dialog('<h3>' + esc(title) + '</h3>' + body + '<div class="acts"><button class="btn g" id="pNo">Batal</button><button class="btn" id="pYes">' + esc(okLabel || 'Simpan') + '</button></div>');
+    $('#pNo').onclick = () => { closeDialog(); res(null); };
+    $('#pYes').onclick = () => { const o = {}; fields.forEach(f => { o[f.id] = $('#pf_' + f.id).value; }); closeDialog(); res(o); };
+  });
+}
+
+/* ---------- router sederhana ---------- */
+const ACT = {};
+function go(view, extra) {
+  S.view = view;
+  if (extra) Object.assign(S, extra);
+  render();
+  window.scrollTo(0, 0);
+}
+function topbar(o) {
+  return '<header class="top">' +
+    (o.back ? '<button class="ib" data-act="' + o.back + '" aria-label="Kembali">' + ico('back') + '</button>' : '') +
+    '<div class="tt"><b>' + esc(o.title) + '</b>' + (o.sub ? '<span>' + esc(o.sub) + '</span>' : '') + '</div>' +
+    (o.right || '') + '</header>';
+}
+function render() {
+  const app = $('#app');
+  app.className = 'app v-' + S.view;
+  switch (S.view) {
+    case 'connect': app.innerHTML = viewConnect(); break;
+    case 'login': app.innerHTML = viewLogin(); break;
+    case 'setup': app.innerHTML = viewSetup(); break;
+    case 'home': app.innerHTML = viewHome(); break;
+    case 'form': app.innerHTML = viewForm(); afterForm(); break;
+    case 'rapat': renderRapat(); break;
+    case 'settings': app.innerHTML = viewSettings(); afterSettings(); break;
+    case 'master': app.innerHTML = viewMaster(); break;
+    case 'users': app.innerHTML = viewUsers(); break;
+    default: app.innerHTML = '';
+  }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const fn = ACT[t.dataset.act];
+  if (fn) { e.preventDefault(); Promise.resolve(fn(t, e)).catch(err => { unbusy(); toast(err.message || 'Terjadi kesalahan', true); }); }
+});
+
+/* ---------- SAMBUNG KE SERVER (hanya di hosting luar Apps Script) ---------- */
+function viewConnect() {
+  return '<div class="login"><form class="box" id="fConnect"><div class="logo">' + ico('mic') + '</div><h1>Hubungkan ke server</h1>' +
+    '<p class="muted small">Tempel alamat Web App Apps Script Anda (berakhiran <b>/exec</b>). Cukup sekali; alamat disimpan di browser ini.</p>' +
+    (S.connMsg ? '<div class="warn">' + esc(S.connMsg) + '</div>' : '') +
+    '<div class="fld"><label>Alamat Web App</label><input class="in" id="cu" inputmode="url" autocapitalize="none" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(apiUrl()) + '" required></div>' +
+    '<button class="btn block" type="submit">Hubungkan</button></form></div>';
+}
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'fConnect') return;
+  e.preventDefault();
+  const u = $('#cu').value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u)) { S.connMsg = 'Alamat harus berbentuk https://script.google.com/macros/s/…/exec'; return render(); }
+  try { localStorage.setItem('apiurl', u); } catch (x) { /* abaikan */ }
+  S.connMsg = ''; boot();
+});
+ACT.gantiServer = () => { S.connMsg = ''; go('connect'); };
+
+/* ---------- LOGIN ---------- */
+function viewLogin() {
+  const msg = S.loginMsg ? '<div class="warn">' + esc(S.loginMsg) + '</div>' : '';
+  return '<div class="login"><form class="box" id="fLogin" autocomplete="on">' +
+    '<div class="logo">' + ico('mic') + '</div><h1>' + esc(S.lembaga) + '</h1><p class="muted small">Aplikasi notulis rapat berbasis rekaman suara</p>' + msg +
+    '<div class="fld"><label>Username</label><input class="in" id="lu" autocomplete="username" autocapitalize="none" required></div>' +
+    '<div class="fld"><label>Kata sandi</label><input class="in" id="lp" type="password" autocomplete="current-password" required></div>' +
+    '<button class="btn block" type="submit">Masuk</button></form></div>';
+}
+function viewSetup() {
+  return '<div class="login"><form class="box" id="fSetup" autocomplete="off">' +
+    '<div class="logo">' + ico('users') + '</div><h1>Pengaturan Awal</h1><p class="muted small">Buat akun Admin pertama. Akun ini mengelola pengguna, kop surat, dan kunci Gemini.</p>' +
+    '<div class="fld"><label>Nama lengkap</label><input class="in" id="sn" required></div>' +
+    '<div class="fld"><label>Username</label><input class="in" id="su" autocapitalize="none" required><div class="hint">Huruf kecil, angka, titik, atau strip (3–30 karakter).</div></div>' +
+    '<div class="fld"><label>Kata sandi (minimal 8 karakter)</label><input class="in" id="sp" type="password" minlength="8" required></div>' +
+    '<div class="fld"><label>Ulangi kata sandi</label><input class="in" id="sp2" type="password" required></div>' +
+    '<button class="btn block" type="submit">Buat Akun Admin</button></form></div>';
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id === 'fLogin') {
+    e.preventDefault();
+    busy('Masuk…');
+    try {
+      const r = await api('login', { username: $('#lu').value, password: $('#lp').value });
+      await onLoggedIn(r);
+    } catch (err) { unbusy(); toast(err.message, true); }
+  }
+  if (e.target.id === 'fSetup') {
+    e.preventDefault();
+    if ($('#sp').value !== $('#sp2').value) return toast('Kata sandi tidak sama.', true);
+    busy('Membuat akun…');
+    try {
+      const r = await api('setupAdmin', { nama: $('#sn').value, username: $('#su').value, password: $('#sp').value });
+      await onLoggedIn(r);
+    } catch (err) { unbusy(); toast(err.message, true); }
+  }
+});
+async function onLoggedIn(r) {
+  S.token = r.token; S.user = r.user; store('tk', r.token); S.loginMsg = '';
+  try { S.settings = await api('getSettings'); } catch (e) { /* tidak fatal */ }
+  unbusy();
+  await loadHome();
+  if (typeof Q !== 'undefined') Q.resume();
+}
+
+/* ---------- BERANDA ---------- */
+async function loadHome() {
+  S.view = 'home'; S.R = null;
+  try { S.list = await api('listRapat'); } catch (e) { toast(e.message, true); S.list = S.list || []; }
+  render();
+}
+function listHtml() {
+  const q = (S.q || '').toLowerCase(), sf = S.stF || 'semua';
+  const rows = S.list.filter(r => (sf === 'semua' || r.status === sf) && (!q || (r.judul + ' ' + r.jenis + ' ' + r.tanggal).toLowerCase().includes(q)));
+  if (!rows.length) return '<div class="empty">' + ico('mic') + '<div><b>' + (S.list.length ? 'Tidak ada rapat yang cocok' : 'Belum ada rapat') + '</b></div><div class="small">' + (S.list.length ? '' : 'Ketuk "Rapat Baru" untuk mulai merekam dan menyusun notulen.') + '</div></div>';
+  return '<div class="cgrid">' + rows.map(r => '<button class="card rc" data-act="openRapat" data-id="' + esc(r.id) + '">' +
+    '<div class="row sp"><div class="jd">' + esc(r.judul) + '</div><span class="chip ' + esc(r.status) + '">' + esc(STATUS_LBL[r.status] || r.status) + '</span></div>' +
+    '<div class="small muted">' + esc(fmtTgl(r.tanggal, true)) + (r.mulai ? ' · ' + esc(r.mulai) : '') + (r.jenis ? ' · ' + esc(r.jenis) : '') + '</div>' +
+    '<div class="tiny muted" style="margin-top:4px">' + (r.total ? 'Hadir ' + r.hadir + '/' + r.total + ' · ' : '') + (r.totalDetik ? 'Rekaman ' + mmss(r.totalDetik) : 'Belum ada rekaman') + '</div></button>').join('') + '</div>';
+}
+function statsHtml() {
+  const L = S.list || [], jam = L.reduce((a, r) => a + (Number(r.totalDetik) || 0), 0) / 3600;
+  const t = (n, l) => '<div class="kpi"><b>' + n + '</b><span>' + l + '</span></div>';
+  return '<div class="stats">' + t(L.length, 'Total rapat') + t(L.filter(r => r.status === 'selesai').length, 'Dokumen jadi') + t(L.filter(r => r.status !== 'selesai').length, 'Dalam proses') + t(jam.toFixed(1), 'Jam rekaman') + '</div>';
+}
+function filterHtml() {
+  const sf = S.stF || 'semua';
+  return '<div class="chips">' + [['semua', 'Semua'], ['draft', 'Draf'], ['merekam', 'Perekaman'], ['siap', 'Notulen siap'], ['selesai', 'Dokumen jadi']].map(c =>
+    '<button class="fchip ' + (sf === c[0] ? 'on' : '') + '" data-act="stFilter" data-v="' + c[0] + '">' + c[1] + '</button>').join('') + '</div>';
+}
+ACT.stFilter = el => { S.stF = el.dataset.v; const f = $('#flt'); if (f) f.innerHTML = filterHtml(); $('#list').innerHTML = listHtml(); };
+function viewHome() {
+  return topbar({ title: S.lembaga, sub: 'Halo, ' + S.user.nama, right: '<button class="ib" data-act="menu" aria-label="Menu">' + ico('more') + '</button>' }) +
+    (Rec.state !== 'idle' && S.rid ? '<div class="recbar" data-act="backToRec"><i></i>Rekaman sedang berjalan — ketuk untuk kembali</div>' : '') +
+    '<main class="wrap">' + statsHtml() + '<div class="fld"><input class="in" id="q" placeholder="Cari rapat…" value="' + esc(S.q) + '" data-on="search"></div><div id="flt">' + filterHtml() + '</div><div id="list">' + listHtml() + '</div></main>' +
+    '<button class="btn fab" data-act="newRapat">' + ico('plus') + ' Rapat Baru</button>';
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.on === 'search') { S.q = t.value; $('#list').innerHTML = listHtml(); }
+});
+ACT.openRapat = el => openRapat(el.dataset.id);
+ACT.newRapat = () => { S.formId = null; S.formData = null; go('form'); };
+ACT.backToRec = () => openRapat(S.rid, 'rekam');
+ACT.menu = () => {
+  const adm = S.user.role === 'admin';
+  dialog('<h3>Menu</h3><div class="menu">' +
+    (adm ? '<button class="btn g" data-act="goSettings">' + ico('gear') + ' Pengaturan (kop, Gemini, logo)</button>' +
+      '<button class="btn g" data-act="goMaster">' + ico('users') + ' Daftar peserta tetap</button>' +
+      '<button class="btn g" data-act="goUsers">' + ico('users') + ' Pengguna</button>' : '') +
+    '<button class="btn g" data-act="gantiPw">' + ico('edit') + ' Ganti kata sandi</button>' +
+    '<button class="btn d" data-act="logout">Keluar</button></div>');
+};
+ACT.goSettings = async () => { closeDialog(); busy('Memuat…'); try { S.settings = await api('getSettings'); S.logoUrl = await api('getLogo'); } finally { unbusy(); } go('settings'); };
+ACT.goMaster = async () => { closeDialog(); busy('Memuat…'); try { S.master = await api('getMaster'); } finally { unbusy(); } go('master'); };
+ACT.goUsers = async () => { closeDialog(); busy('Memuat…'); try { S.users = await api('listUsers'); } finally { unbusy(); } go('users'); };
+ACT.home = async () => { if (Rec.state !== 'idle') { toast('Hentikan rekaman terlebih dahulu.', true); return; } if (typeof flushSeg === 'function') await flushSeg(); loadHome(); };
+ACT.logout = async () => {
+  closeDialog();
+  if (Rec.state !== 'idle') return toast('Hentikan rekaman terlebih dahulu.', true);
+  try { await api('logout'); } catch (e) { /* abaikan */ }
+  S.token = null; store('tk', null); S.user = null; go('login');
+};
+ACT.gantiPw = async () => {
+  closeDialog();
+  const v = await promptBox('Ganti Kata Sandi', [{ id: 'a', label: 'Kata sandi lama', type: 'password' }, { id: 'b', label: 'Kata sandi baru (min. 8 karakter)', type: 'password' }]);
+  if (!v) return;
+  await api('gantiPassword', { lama: v.a, baru: v.b });
+  toast('Kata sandi diganti.');
+};
+
+/* ---------- PENGATURAN (Admin) ---------- */
+function viewSettings() {
+  const s = S.settings || {};
+  const f = (id, label, val, hint) => '<div class="fld"><label>' + label + '</label><input class="in" id="st_' + id + '" value="' + esc(val || '') + '">' + (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
+  return topbar({ title: 'Pengaturan', back: 'home' }) + '<main class="wrap g2">' +
+    '<div class="card"><h3>Kop dokumen</h3>' +
+    f('kop1', 'Baris 1 (instansi induk, opsional)', s.kop1, 'Mis. nama yayasan atau kementerian.') + f('kop2', 'Baris 2 (nama lembaga — huruf besar)', s.kop2) +
+    f('kop3', 'Baris 3 (alamat)', s.kop3) + f('kop4', 'Baris 4 (telepon / email, opsional)', s.kop4) +
+    '<div class="fld"><label>Logo</label>' + (S.logoUrl ? '<img class="logoprev" src="' + esc(S.logoUrl) + '" alt="Logo"><br>' : '<div class="small muted">Belum ada logo.</div>') +
+    '<div class="row" style="margin-top:8px"><label class="btn g sm" for="logoIn">' + ico('upload') + ' Unggah logo</label>' + (S.logoUrl ? '<button class="btn d sm" data-act="hapusLogo">Hapus</button>' : '') + '</div><div class="hint">PNG atau JPG, tampil di sebelah kiri kop.</div></div></div>' +
+    '<div class="card"><h3>Tanda tangan dan kota</h3>' + f('kota', 'Kota (untuk tanggal tanda tangan)', s.kota) +
+    f('pimpinan', 'Nama pimpinan rapat bawaan', s.pimpinan) + f('jabatanPimpinan', 'Jabatan pimpinan bawaan', s.jabatanPimpinan) + '</div>' +
+    '<div class="card"><h3>Gemini (transkripsi dan penyusunan)</h3>' +
+    '<div class="fld"><label>Kunci API Gemini ' + (s.keySet ? '<span class="chip">tersimpan ' + esc(s.keyMask) + '</span>' : '<span class="chip red">belum diisi</span>') + '</label><input class="in" id="st_apiKey" type="password" autocomplete="new-password" placeholder="' + (s.keySet ? 'Kosongkan bila tidak diganti' : 'Tempel kunci dari Google AI Studio') + '"><div class="hint">Dibuat gratis di aistudio.google.com → Get API key. Kunci hanya disimpan di server dan tidak pernah dikirim ke browser.</div></div>' +
+    f('model', 'Nama model', s.model, 'Contoh: gemini-3.6-flash. Gunakan Tes Koneksi untuk melihat model yang tersedia.') +
+    '<div id="modelList" class="small" style="margin-bottom:10px"></div>' +
+    '<button class="btn g sm" data-act="tesGemini">Tes koneksi</button></div>' +
+    '<div class="card"><h3>Rekaman</h3><div class="two"><div class="fld"><label>Panjang potongan (detik)</label><input class="in" id="st_chunkDetik" type="number" min="60" max="180" value="' + esc(s.chunkDetik || 120) + '"></div>' +
+    '<div class="fld"><label>Simpan audio di Drive</label><select class="in" id="st_simpanAudio"><option value="ya"' + (s.simpanAudio !== 'tidak' ? ' selected' : '') + '>Ya (±115 MB per jam)</option><option value="tidak"' + (s.simpanAudio === 'tidak' ? ' selected' : '') + '>Tidak</option></select></div></div>' +
+    '<div class="hint">Potongan dipotong pada jeda bicara terdekat. Audio disimpan agar transkripsi dapat diulang dan diperiksa.</div></div>' +
+    '<button class="btn block" data-act="saveSettings">Simpan pengaturan</button></main>';
+}
+function afterSettings() {
+  const li = $('#logoIn');
+  if (li) li.onchange = async () => {
+    const f = li.files[0]; li.value = '';
+    if (!f) return;
+    busy('Mengunggah logo…');
+    try {
+      const im = await compressImage(f, 600, 0.9, 'image/png');
+      await api('uploadLogo', { b64: im.b64, mime: im.mime, w: im.w, h: im.h });
+      S.logoUrl = await api('getLogo');
+      unbusy(); go('settings'); toast('Logo tersimpan.');
+    } catch (e) { unbusy(); toast(e.message, true); }
+  };
+}
+ACT.hapusLogo = async () => { await api('hapusLogo'); S.logoUrl = null; go('settings'); toast('Logo dihapus.'); };
+ACT.saveSettings = async () => {
+  const g = id => { const e = $('#st_' + id); return e ? e.value : undefined; };
+  busy('Menyimpan…');
+  try {
+    S.settings = await api('saveSettings', {
+      kop1: g('kop1'), kop2: g('kop2'), kop3: g('kop3'), kop4: g('kop4'), kota: g('kota'), pimpinan: g('pimpinan'),
+      jabatanPimpinan: g('jabatanPimpinan'), model: g('model'), simpanAudio: g('simpanAudio'), chunkDetik: g('chunkDetik'), apiKey: g('apiKey')
+    });
+    unbusy(); toast('Pengaturan tersimpan.'); go('settings');
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+ACT.tesGemini = async () => {
+  await ACT.saveSettings();
+  busy('Menguji koneksi Gemini…');
+  try {
+    const r = await api('tesGemini');
+    unbusy();
+    toast(r.ok ? 'Koneksi berhasil dengan model ' + r.model : 'Terhubung tetapi balasan tidak sesuai.', !r.ok);
+    const box = $('#modelList');
+    if (box && r.daftar && r.daftar.length) box.innerHTML = '<div class="muted" style="margin-bottom:4px">Model tersedia (ketuk untuk memakai):</div>' + r.daftar.map(m => '<button class="chip" style="border:0;cursor:pointer;margin:0 6px 6px 0" data-act="pilihModel" data-m="' + esc(m) + '">' + esc(m) + '</button>').join('');
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+ACT.pilihModel = el => { $('#st_model').value = el.dataset.m; };
+
+/* ---------- DAFTAR PESERTA TETAP ---------- */
+function viewMaster() {
+  const txt = (S.master || []).map(x => x.nama + (x.jabatan ? ' | ' + x.jabatan : '')).join('\n');
+  return topbar({ title: 'Daftar Peserta Tetap', back: 'home' }) + '<main class="wrap narrow"><div class="card"><div class="small muted" style="margin-bottom:8px">Satu orang per baris dengan format <b>Nama | Jabatan</b>. Daftar ini dapat dimuat ke setiap rapat baru.</div>' +
+    '<textarea class="in" id="masterTxt" rows="16" placeholder="Iman Tohaga, S.HI, M.HI | Kepala Madrasah&#10;Ahmad Fauzi, S.Pd | Guru Matematika">' + esc(txt) + '</textarea></div>' +
+    '<button class="btn block" data-act="saveMaster">Simpan daftar</button></main>';
+}
+function parsePeserta(txt) {
+  return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const i = l.indexOf('|');
+    return i < 0 ? { nama: l, jabatan: '' } : { nama: l.slice(0, i).trim(), jabatan: l.slice(i + 1).trim() };
+  }).filter(x => x.nama);
+}
+ACT.saveMaster = async () => {
+  busy('Menyimpan…');
+  try { const n = await api('saveMaster', { daftar: parsePeserta($('#masterTxt').value) }); S.master = await api('getMaster'); unbusy(); toast(n + ' orang tersimpan.'); }
+  catch (e) { unbusy(); toast(e.message, true); }
+};
+
+/* ---------- PENGGUNA ---------- */
+function viewUsers() {
+  return topbar({ title: 'Pengguna', back: 'home', right: '<button class="ib" data-act="editUser" aria-label="Tambah">' + ico('plus') + '</button>' }) + '<main class="wrap narrow">' +
+    (S.users || []).map(u => '<div class="card row sp"><div><b>' + esc(u.nama) + '</b><div class="small muted">' + esc(u.username) + ' · ' + (u.role === 'admin' ? 'Admin' : 'Notulis') + (u.aktif ? '' : ' · nonaktif') + '</div></div>' +
+      '<button class="btn g sm" data-act="editUser" data-u="' + esc(u.username) + '">Ubah</button></div>').join('') + '</main>';
+}
+ACT.editUser = async el => {
+  const cur = (S.users || []).find(u => u.username === el.dataset.u) || null;
+  const d = dialog('<h3>' + (cur ? 'Ubah pengguna' : 'Pengguna baru') + '</h3>' +
+    '<div class="fld"><label>Nama</label><input class="in" id="uN" value="' + esc(cur ? cur.nama : '') + '"></div>' +
+    '<div class="fld"><label>Username</label><input class="in" id="uU" autocapitalize="none" value="' + esc(cur ? cur.username : '') + '"' + (cur ? ' disabled' : '') + '></div>' +
+    '<div class="fld"><label>Peran</label><select class="in" id="uR"><option value="notulis"' + (cur && cur.role === 'notulis' || !cur ? ' selected' : '') + '>Notulis</option><option value="admin"' + (cur && cur.role === 'admin' ? ' selected' : '') + '>Admin</option></select></div>' +
+    '<div class="fld"><label>' + (cur ? 'Kata sandi baru (kosongkan bila tidak diganti)' : 'Kata sandi (min. 8 karakter)') + '</label><input class="in" id="uP" type="text" autocomplete="off"></div>' +
+    (cur ? '<div class="fld"><label><input type="checkbox" id="uA"' + (cur.aktif ? ' checked' : '') + '> Akun aktif</label></div>' : '') +
+    '<div class="acts"><button class="btn g" id="uNo">Batal</button><button class="btn" id="uYes">Simpan</button></div>');
+  $('#uNo').onclick = closeDialog;
+  $('#uYes').onclick = async () => {
+    busy('Menyimpan…');
+    try {
+      await api('saveUser', { username: $('#uU').value, nama: $('#uN').value, role: $('#uR').value, password: $('#uP').value, aktif: cur ? $('#uA').checked : true });
+      S.users = await api('listUsers'); unbusy(); closeDialog(); go('users'); toast('Pengguna tersimpan.');
+    } catch (e) { unbusy(); toast(e.message, true); }
+  };
+};
+
+/* =====================================================================
+   Bagian 2: form rapat, kerangka halaman rapat, tab Hadir dan Foto
+   ===================================================================== */
+
+/* ---------- gambar ---------- */
+async function loadBitmap(file) {
+  try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* cadangan */ }
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Gambar tidak dapat dibaca.')); };
+    im.src = u;
+  });
+}
+function scaleDraw(src, max, png) {
+  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const x = c.getContext('2d');
+  if (!png) { x.fillStyle = '#fff'; x.fillRect(0, 0, cw, ch); }
+  x.drawImage(src, 0, 0, cw, ch);
+  return { c, w: cw, h: ch };
+}
+function canvasB64(c, mime, q) {
+  return new Promise((res, rej) => c.toBlob(b => {
+    if (!b) return rej(new Error('Gagal memproses gambar.'));
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result.split(',')[1]);
+    fr.onerror = () => rej(new Error('Gagal membaca gambar.'));
+    fr.readAsDataURL(b);
+  }, mime, q));
+}
+async function compressImage(file, max, q, mime, withThumb) {
+  const src = await loadBitmap(file), png = mime === 'image/png';
+  const m = scaleDraw(src, max, png);
+  const out = { b64: await canvasB64(m.c, mime, q), mime: mime, w: m.w, h: m.h };
+  if (withThumb) { const t = scaleDraw(src, 360, false); out.thumb = await canvasB64(t.c, 'image/jpeg', 0.72); }
+  if (src.close) src.close();
+  return out;
+}
+
+/* ---------- FORM RAPAT ---------- */
+const JENIS_RAPAT = ['Rapat Dewan Guru', 'Rapat Koordinasi', 'Rapat Pleno', 'Rapat Evaluasi', 'Rapat Kerja', 'Rapat Panitia', 'Rapat Wali Santri', 'Rapat Yayasan'];
+function viewForm() {
+  const edit = !!S.formId, R = edit ? S.R : null, set = S.settings || {};
+  const d = {
+    judul: R ? R.judul : '', jenis: R ? R.jenis : 'Rapat Dewan Guru', tanggal: R ? R.tanggal : todayISO(), mulai: R ? R.mulai : nowHM(),
+    selesai: R ? R.selesai : '', tempat: R ? R.tempat : '', pimpinan: R ? R.pimpinan : (set.pimpinan || ''),
+    jabatanPimpinan: R ? R.jabatanPimpinan : (set.jabatanPimpinan || ''), notulis: R ? R.notulis : S.user.nama, nomor: R ? R.nomor : '',
+    agenda: R ? R.agenda.join('\n') : '', peserta: R ? S.P.map(p => p.nama + (p.jabatan ? ' | ' + p.jabatan : '')).join('\n') : ''
+  };
+  const f = (id, label, val, extra) => '<div class="fld"><label>' + label + '</label><input class="in" id="f_' + id + '" value="' + esc(val) + '" ' + (extra || '') + '></div>';
+  return topbar({ title: edit ? 'Ubah Data Rapat' : 'Rapat Baru', back: 'formBack' }) + '<main class="wrap g2">' +
+    '<div class="card">' + f('judul', 'Judul rapat *', d.judul, 'placeholder="Mis. Rapat Persiapan Penilaian Akhir Semester"') +
+    '<div class="fld"><label>Jenis rapat</label><input class="in" id="f_jenis" list="jenisList" value="' + esc(d.jenis) + '"><datalist id="jenisList">' + JENIS_RAPAT.map(j => '<option value="' + esc(j) + '">').join('') + '</datalist></div>' +
+    '<div class="two">' + f('tanggal', 'Tanggal *', d.tanggal, 'type="date"') + f('mulai', 'Mulai', d.mulai, 'type="time"') + '</div>' +
+    '<div class="two">' + f('selesai', 'Selesai', d.selesai, 'type="time"') + f('nomor', 'Nomor notulen', d.nomor, 'placeholder="opsional"') + '</div>' +
+    f('tempat', 'Tempat', d.tempat, 'placeholder="Mis. Ruang Guru"') + '</div>' +
+    '<div class="card"><h3>Pimpinan dan notulis</h3>' + f('pimpinan', 'Pimpinan rapat', d.pimpinan) + f('jabatanPimpinan', 'Jabatan pimpinan', d.jabatanPimpinan) + f('notulis', 'Notulis', d.notulis) + '</div>' +
+    '<div class="card"><h3>Agenda</h3><textarea class="in" id="f_agenda" rows="5" placeholder="Satu agenda per baris">' + esc(d.agenda) + '</textarea><div class="hint">Satu butir per baris. Agenda membantu AI mengelompokkan pembahasan dengan tepat.</div></div>' +
+    '<div class="card"><div class="row sp"><h3 style="margin:0">Peserta</h3><button class="btn g sm" data-act="isiMaster">Isi dari daftar tetap</button></div>' +
+    '<textarea class="in" id="f_peserta" rows="8" style="margin-top:8px" placeholder="Nama | Jabatan (satu orang per baris)">' + esc(d.peserta) + '</textarea><div class="hint">Format <b>Nama | Jabatan</b>. Kehadiran ditandai di tab Hadir.</div></div>' +
+    '<button class="btn block" data-act="saveForm">' + (edit ? 'Simpan perubahan' : 'Simpan dan lanjut merekam') + '</button></main>';
+}
+function afterForm() { /* tidak ada */ }
+ACT.formBack = () => { if (S.formId) go('rapat'); else loadHome(); };
+ACT.isiMaster = async () => {
+  if (!S.master) { busy('Memuat…'); try { S.master = await api('getMaster'); } finally { unbusy(); } }
+  if (!S.master.length) return toast('Daftar peserta tetap masih kosong. Admin dapat mengisinya di menu.', true);
+  const ta = $('#f_peserta');
+  const have = new Set(parsePeserta(ta.value).map(x => x.nama.toLowerCase()));
+  const add = S.master.filter(x => !have.has(x.nama.toLowerCase())).map(x => x.nama + (x.jabatan ? ' | ' + x.jabatan : ''));
+  ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + add.join('\n');
+  toast(add.length + ' peserta ditambahkan.');
+};
+ACT.saveForm = async () => {
+  const v = id => $('#f_' + id).value;
+  if (!v('judul').trim()) return toast('Judul rapat wajib diisi.', true);
+  if (!v('tanggal')) return toast('Tanggal wajib diisi.', true);
+  busy('Menyimpan…');
+  try {
+    const r = await api('saveRapat', {
+      id: S.formId || undefined, judul: v('judul'), jenis: v('jenis'), tanggal: v('tanggal'), mulai: v('mulai'), selesai: v('selesai'),
+      tempat: v('tempat'), pimpinan: v('pimpinan'), jabatanPimpinan: v('jabatanPimpinan'), notulis: v('notulis'), nomor: v('nomor'),
+      agenda: v('agenda').split('\n'), peserta: parsePeserta(v('peserta'))
+    });
+    const wasEdit = !!S.formId;
+    S.formId = null;
+    unbusy();
+    await openRapat(r.id, wasEdit ? S.tab : 'rekam');
+    toast('Rapat tersimpan.');
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+
+/* ---------- KERANGKA HALAMAN RAPAT ---------- */
+async function openRapat(id, tab) {
+  if (Rec.state !== 'idle' && Rec.rapatId !== id) return toast('Hentikan rekaman pada rapat lain terlebih dahulu.', true);
+  busy('Membuka rapat…');
+  try {
+    const r = await api('getRapat', { id });
+    S.rid = id; S.R = r.rapat; S.P = r.peserta; S.F = r.foto;
+    S.REK = {}; r.rekaman.forEach(x => { S.REK[x.seq] = x; });
+    S.tab = tab || (r.rekaman.length ? (r.rapat.adaNotulen ? 'notulen' : 'transkrip') : 'rekam');
+    S.seg = null; S.notulen = null; S.thumbs = {}; S.hasil = null; S.formId = null; S.segFilter = 'semua'; S.segQ = ''; S.segLimit = 120;
+    unbusy();
+    go('rapat');
+    Q.resume();
+  } catch (e) { unbusy(); toast(e.message, true); }
+}
+function tabsHtml() {
+  const T = [['rekam', 'mic', 'Rekam'], ['hadir', 'users', 'Hadir'], ['foto', 'image', 'Foto'], ['transkrip', 'list', 'Transkrip'], ['notulen', 'doc', 'Notulen'], ['hasil', 'download', 'Hasil']];
+  return '<nav class="tabs">' + T.map(t => '<button class="' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-t="' + t[0] + '">' + ico(t[1]) + t[2] +
+    (t[0] === 'rekam' && Rec.state === 'rec' && Rec.rapatId === S.rid ? '<span class="dot rec"></span>' : '') +
+    (t[0] === 'notulen' && S.R && S.R.perluSusunUlang ? '<span class="dot"></span>' : '') + '</button>').join('') + '</nav>';
+}
+function renderRapat() {
+  const R = S.R;
+  $('#app').innerHTML = topbar({ title: R.judul, sub: fmtTgl(R.tanggal) + ' · ' + (STATUS_LBL[R.status] || ''), back: 'home', right: '<button class="ib" data-act="rapatMenu" aria-label="Menu">' + ico('more') + '</button>' }) +
+    '<div id="recbarSlot"></div><main class="wrap" id="tabc"></main><div id="tabsSlot">' + tabsHtml() + '</div>';
+  renderTab();
+}
+function renderTab() {
+  const box = $('#tabc');
+  if (!box) return;
+  const f = { rekam: tabRekam, hadir: tabHadir, foto: tabFoto, transkrip: tabTranskrip, notulen: tabNotulen, hasil: tabHasil }[S.tab];
+  box.className = 'wrap t-' + S.tab;
+  box.innerHTML = f();
+  const slot = $('#tabsSlot'); if (slot) slot.innerHTML = tabsHtml();
+  updateRecBar();
+  const after = { rekam: afterRekam, foto: afterFoto, transkrip: afterTranskrip, notulen: afterNotulen, hasil: afterHasil }[S.tab];
+  if (after) after();
+  window.scrollTo(0, 0);
+}
+function updateRecBar() {
+  const slot = $('#recbarSlot');
+  if (!slot) return;
+  slot.innerHTML = (Rec.state !== 'idle' && Rec.rapatId === S.rid && S.tab !== 'rekam')
+    ? '<div class="recbar" data-act="tab" data-t="rekam"><i></i><span id="barT">Merekam ' + mmss(Rec.elapsed()) + '</span><span style="margin-left:auto;font-weight:600">Ketuk untuk membuka</span></div>' : '';
+}
+ACT.tab = el => {
+  if (S.tab === 'transkrip') flushSeg();
+  S.tab = el.dataset.t; renderTab();
+};
+ACT.rapatMenu = () => dialog('<h3>Rapat</h3><div class="menu"><button class="btn g" data-act="editRapat">' + ico('edit') + ' Ubah data rapat</button>' +
+  '<button class="btn d" data-act="hapusRapat">' + ico('trash') + ' Hapus rapat</button></div>');
+ACT.editRapat = () => { closeDialog(); S.formId = S.rid; go('form'); };
+ACT.hapusRapat = async () => {
+  closeDialog();
+  if (Rec.state !== 'idle') return toast('Hentikan rekaman terlebih dahulu.', true);
+  if (!(await confirmBox('Hapus rapat "' + S.R.judul + '" beserta rekaman, foto, dan dokumennya? Tindakan ini tidak dapat dibatalkan.', 'Hapus', true))) return;
+  busy('Menghapus…');
+  try { await api('hapusRapat', { id: S.rid }); unbusy(); toast('Rapat dihapus.'); await loadHome(); } catch (e) { unbusy(); toast(e.message, true); }
+};
+
+/* ---------- TAB HADIR ---------- */
+function countP() {
+  const c = { hadir: 0, izin: 0, sakit: 0, alfa: 0, belum: 0 };
+  S.P.forEach(p => { c[p.status] = (c[p.status] || 0) + 1; });
+  return c;
+}
+function sumHtml() {
+  const c = countP();
+  return '<span class="chip">Hadir ' + c.hadir + '</span><span class="chip siap">Izin ' + c.izin + '</span><span class="chip merekam">Sakit ' + c.sakit + '</span><span class="chip red">Alfa ' + c.alfa + '</span>' +
+    (c.belum ? '<span class="chip draft">Belum ditandai ' + c.belum + '</span>' : '');
+}
+function pRows() {
+  if (!S.P.length) return '<div class="empty">' + ico('users') + '<div>Belum ada peserta.</div><div class="small">Tambahkan lewat tombol di atas atau ubah data rapat.</div></div>';
+  const L = [['hadir', 'Hadir'], ['izin', 'Izin'], ['sakit', 'Sakit'], ['alfa', 'Alfa']];
+  return S.P.map((p, i) => '<div class="pr"><div class="row sp"><div class="grow"><div class="nm">' + esc(p.nama) + '</div><div class="small muted">' + esc(p.jabatan || '—') + '</div></div>' +
+    '<button class="ib" style="color:var(--ink2);width:36px;height:36px" data-act="hapusP" data-i="' + i + '" aria-label="Hapus">' + ico('x') + '</button></div>' +
+    '<div class="seg4">' + L.map(l => '<button class="' + l[0] + (p.status === l[0] ? ' on' : '') + '" data-act="setHadir" data-i="' + i + '" data-s="' + l[0] + '">' + l[1] + '</button>').join('') + '</div></div>').join('');
+}
+function tabHadir() {
+  return '<div class="card"><div class="row sp" style="margin-bottom:8px"><h3 style="margin:0">Daftar hadir</h3><span class="tiny muted" id="psave"></span></div>' +
+    '<div class="sum" id="psum">' + sumHtml() + '</div><div class="row"><button class="btn g sm" data-act="semuaHadir">' + ico('check') + ' Semua hadir</button><button class="btn g sm" data-act="tambahP">' + ico('plus') + ' Tambah peserta</button></div></div>' +
+    '<div class="card" id="plist" style="padding-top:4px;padding-bottom:4px">' + pRows() + '</div>';
+}
+function refreshHadir() { const a = $('#psum'), b = $('#plist'); if (a) a.innerHTML = sumHtml(); if (b) b.innerHTML = pRows(); }
+const saveP = debounce(async () => {
+  const el = $('#psave'); if (el) el.textContent = 'Menyimpan…';
+  try {
+    const r = await api('savePeserta', { rapatId: S.rid, peserta: S.P });
+    const m = {}; r.forEach(x => { m[x.nama.toLowerCase()] = x.id; });
+    S.P.forEach(p => { if (!p.id && m[p.nama.toLowerCase()]) p.id = m[p.nama.toLowerCase()]; });
+    const e2 = $('#psave'); if (e2) e2.textContent = 'Tersimpan';
+  } catch (e) { toast('Gagal menyimpan kehadiran: ' + e.message, true); const e2 = $('#psave'); if (e2) e2.textContent = 'Gagal'; }
+}, 700);
+ACT.setHadir = el => { const p = S.P[+el.dataset.i]; if (!p) return; p.status = (p.status === el.dataset.s) ? 'belum' : el.dataset.s; refreshHadir(); saveP(); };
+ACT.semuaHadir = async () => {
+  if (!(await confirmBox('Tandai semua peserta yang belum dicatat sebagai Hadir?', 'Ya, tandai'))) return;
+  S.P.forEach(p => { if (p.status === 'belum') p.status = 'hadir'; });
+  refreshHadir(); saveP();
+};
+ACT.tambahP = async () => {
+  const v = await promptBox('Tambah peserta / tamu', [{ id: 'n', label: 'Nama' }, { id: 'j', label: 'Jabatan / asal (opsional)' }], 'Tambah');
+  if (!v || !v.n.trim()) return;
+  if (S.P.some(p => p.nama.toLowerCase() === v.n.trim().toLowerCase())) return toast('Nama tersebut sudah ada.', true);
+  S.P.push({ id: '', nama: v.n.trim(), jabatan: v.j.trim(), status: 'hadir', ket: '' });
+  refreshHadir(); saveP();
+};
+ACT.hapusP = async el => {
+  const p = S.P[+el.dataset.i];
+  if (!p || !(await confirmBox('Hapus "' + p.nama + '" dari daftar peserta?', 'Hapus', true))) return;
+  S.P.splice(+el.dataset.i, 1); refreshHadir(); saveP();
+};
+
+/* ---------- TAB FOTO ---------- */
+function fotoCards() {
+  if (!S.F.length) return '<div class="empty">' + ico('image') + '<div><b>Belum ada foto kegiatan</b></div><div class="small">Foto akan masuk ke lampiran dokumentasi pada notulen.</div></div>';
+  return '<div class="fgrid">' + S.F.map((f, i) => '<div class="fc"><img alt="Foto ' + (i + 1) + '" src="' + esc(S.thumbs[f.id] || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==') + '">' +
+    '<div class="b"><input class="in" data-on="ketFoto" data-id="' + esc(f.id) + '" value="' + esc(f.ket) + '" placeholder="Keterangan foto" maxlength="200">' +
+    '<div class="acts"><div><button data-act="geserFoto" data-id="' + esc(f.id) + '" data-d="-1" aria-label="Naik">' + ico('up') + '</button> <button data-act="geserFoto" data-id="' + esc(f.id) + '" data-d="1" aria-label="Turun">' + ico('down') + '</button></div>' +
+    '<button data-act="hapusFoto" data-id="' + esc(f.id) + '" aria-label="Hapus" style="color:var(--red)">' + ico('trash') + '</button></div></div></div>').join('') + '</div>';
+}
+function tabFoto() {
+  return '<div class="card"><h3>Foto kegiatan rapat</h3><div class="row" style="flex-wrap:wrap"><label class="btn" for="fotoCam">' + ico('camera') + ' Ambil foto</label><label class="btn g" for="fotoGal">' + ico('image') + ' Pilih dari galeri</label></div>' +
+    '<div class="hint">Foto dikecilkan otomatis agar ringan. Urutan foto sama dengan urutan di dokumen.</div></div><div id="fotoBox">' + fotoCards() + '</div>';
+}
+async function afterFoto() {
+  const miss = S.F.filter(f => !S.thumbs[f.id]);
+  if (!miss.length) return;
+  try {
+    const t = await api('getThumbs', { rapatId: S.rid });
+    Object.assign(S.thumbs, t);
+    if (S.tab === 'foto') $('#fotoBox').innerHTML = fotoCards();
+  } catch (e) { /* tidak fatal */ }
+}
+async function uploadFotoFiles(files) {
+  files = Array.from(files || []);
+  if (!files.length) return;
+  let ok = 0;
+  for (let i = 0; i < files.length; i++) {
+    busy('Mengunggah foto ' + (i + 1) + ' dari ' + files.length + '…');
+    try {
+      const im = await compressImage(files[i], 1600, 0.8, 'image/jpeg', true);
+      const r = await api('uploadFoto', { rapatId: S.rid, mime: 'image/jpeg', b64: im.b64, thumb: im.thumb, w: im.w, h: im.h, ket: '' });
+      S.F.push({ id: r.id, ket: '', w: im.w, h: im.h });
+      S.thumbs[r.id] = 'data:image/jpeg;base64,' + im.thumb;
+      ok++;
+    } catch (e) { toast('Foto ' + (i + 1) + ' gagal: ' + e.message, true); }
+  }
+  unbusy();
+  if (S.tab === 'foto') $('#fotoBox').innerHTML = fotoCards();
+  if (ok) toast(ok + ' foto tersimpan.');
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'fotoCam' || e.target.id === 'fotoGal') { const f = e.target.files; uploadFotoFiles(f).then(() => { e.target.value = ''; }); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.on === 'ketFoto') {
+    const f = S.F.find(x => x.id === t.dataset.id);
+    if (f) { f.ket = t.value; api('updateFoto', { rapatId: S.rid, id: f.id, ket: t.value }).catch(err => toast(err.message, true)); }
+  }
+});
+ACT.hapusFoto = async el => {
+  if (!(await confirmBox('Hapus foto ini?', 'Hapus', true))) return;
+  await api('hapusFoto', { rapatId: S.rid, id: el.dataset.id });
+  S.F = S.F.filter(f => f.id !== el.dataset.id); $('#fotoBox').innerHTML = fotoCards();
+};
+ACT.geserFoto = async el => {
+  const i = S.F.findIndex(f => f.id === el.dataset.id), d = +el.dataset.d, j = i + d;
+  if (i < 0 || j < 0 || j >= S.F.length) return;
+  const t = S.F[i]; S.F[i] = S.F[j]; S.F[j] = t; $('#fotoBox').innerHTML = fotoCards();
+  await api('updateFoto', { rapatId: S.rid, id: el.dataset.id, geser: d });
+};
+
+/* =====================================================================
+   Bagian 3: perekam suara, antrean pengiriman, penyimpanan cadangan, impor audio
+   Audio direkam sebagai PCM 16 kHz mono lalu dipotong pada jeda bicara (±2 menit)
+   dan dikirim sebagai WAV, format yang didukung Gemini tanpa konversi di server.
+   ===================================================================== */
+const SR = 16000;
+
+function encodeWav(parts, total) {
+  const buf = new ArrayBuffer(44 + total * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + total * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, total * 2, true);
+  let off = 44;
+  parts.forEach(a => { new Int16Array(buf, off, a.length).set(a); off += a.length * 2; });
+  return buf;
+}
+function blobToB64(blob) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(String(fr.result).split(',')[1]);
+    fr.onerror = () => rej(new Error('Gagal membaca data audio.'));
+    fr.readAsDataURL(blob);
+  });
+}
+
+/* Pemotong: memotong pada jeda bicara terdekat setelah durasi target, paling lambat di durasi maksimum */
+class Chunker {
+  constructor(base, target, max, onChunk) {
+    this.start = base; this.target = target; this.max = max; this.onChunk = onChunk;
+    this.parts = []; this.len = 0; this.quiet = 0;
+  }
+  push(i16, rms) {
+    this.parts.push(i16); this.len += i16.length;
+    this.quiet = rms < 0.012 ? this.quiet + i16.length / 16 : 0;
+    const sec = this.len / SR;
+    if ((sec >= this.target && this.quiet >= 450) || sec >= this.max) this.cut();
+  }
+  cut() {
+    if (!this.len) return;
+    const dur = this.len / SR, wav = encodeWav(this.parts, this.len);
+    this.onChunk({ startSec: this.start, durSec: dur, wav });
+    this.start += dur; this.parts = []; this.len = 0; this.quiet = 0;
+  }
+  flush() { this.cut(); }
+}
+
+/* ---------- penyimpanan cadangan di perangkat (IndexedDB) ---------- */
+const Store = {
+  db: null, ok: true,
+  open() {
+    return new Promise((res, rej) => {
+      if (this.db) return res(this.db);
+      try {
+        const rq = indexedDB.open('notulis', 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore('chunks', { keyPath: 'key' });
+        rq.onsuccess = () => { this.db = rq.result; res(this.db); };
+        rq.onerror = () => rej(rq.error);
+      } catch (e) { rej(e); }
+    });
+  },
+  async tx(mode, fn) {
+    try {
+      const db = await this.open();
+      return await new Promise((res, rej) => {
+        const t = db.transaction('chunks', mode), st = t.objectStore('chunks');
+        let out; fn(st, v => { out = v; });
+        t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+      });
+    } catch (e) { this.ok = false; return null; }
+  },
+  put(it) { return this.tx('readwrite', st => st.put({ key: it.rapatId + ':' + it.seq, rapatId: it.rapatId, seq: it.seq, startSec: it.startSec, durSec: it.durSec, wav: it.wav })); },
+  del(rapatId, seq) { return this.tx('readwrite', st => st.delete(rapatId + ':' + seq)); },
+  async all(rapatId) {
+    const r = await this.tx('readonly', (st, set) => { const rq = st.getAll(); rq.onsuccess = () => set(rq.result || []); });
+    return (r || []).filter(x => x.rapatId === rapatId);
+  }
+};
+
+/* ---------- nomor potongan berikutnya dan posisi waktu ---------- */
+function nextInfo(rapatId) {
+  let seq = 0, off = (S.R && S.rid === rapatId) ? (S.R.totalDetik || 0) : 0;
+  Object.values(S.REK).forEach(r => { seq = Math.max(seq, r.seq); off = Math.max(off, (r.mulai || 0) + (r.dur || 0)); });
+  Q.items.filter(i => i.rapatId === rapatId).forEach(i => { seq = Math.max(seq, i.seq); off = Math.max(off, i.startSec + i.durSec); });
+  return { seq: seq + 1, offset: off };
+}
+function chunkTarget() { return Math.min(180, Math.max(60, Number(S.settings && S.settings.chunkDetik) || 120)); }
+
+/* ---------- antrean kirim dan transkripsi ---------- */
+const Q = {
+  items: [], pu: false, pt: false,
+  add(it) {
+    it.state = 'antre'; it.tries = 0;
+    this.items.push(it);
+    this.setRek(it, 'antre');
+    Store.put(it);
+    this.pump(); uiq();
+  },
+  setRek(it, status, pesan, jml) {
+    if (it.rapatId !== S.rid) return;
+    const r = S.REK[it.seq] || (S.REK[it.seq] = { seq: it.seq, mulai: it.startSec, dur: it.durSec, status: status, pesan: '', jml: 0 });
+    r.status = status; r.pesan = pesan || ''; if (jml != null) r.jml = jml;
+  },
+  pending() { return this.items.some(i => i.state === 'antre' || i.state === 'kirim' || i.state === 'gagalU'); },
+  async resume() {
+    if (!S.token || !S.rid) return;
+    const stored = await Store.all(S.rid);
+    stored.forEach(s => {
+      if (!this.items.find(i => i.rapatId === s.rapatId && i.seq === s.seq)) {
+        this.items.push({ rapatId: s.rapatId, seq: s.seq, startSec: s.startSec, durSec: s.durSec, wav: s.wav, state: 'antre', tries: 0 });
+        this.setRek(this.items[this.items.length - 1], 'antre');
+      }
+    });
+    Object.values(S.REK).forEach(r => {
+      if (r.status === 'diunggah' && !this.items.find(i => i.rapatId === S.rid && i.seq === r.seq)) {
+        this.items.push({ rapatId: S.rid, seq: r.seq, startSec: r.mulai, durSec: r.dur, state: 'unggah', tries: 0 });
+      }
+    });
+    this.pump(); uiq();
+  },
+  retryFailed() {
+    this.items.forEach(i => {
+      if (i.rapatId !== S.rid) return;
+      if (i.state === 'gagalU') { i.state = 'antre'; i.tries = 0; this.setRek(i, 'antre'); }
+      if (i.state === 'gagalT') { i.state = 'unggah'; i.tries = 0; this.setRek(i, 'diunggah'); }
+    });
+    Object.values(S.REK).forEach(r => {
+      if (r.status === 'gagal' && !this.items.find(i => i.rapatId === S.rid && i.seq === r.seq)) {
+        this.items.push({ rapatId: S.rid, seq: r.seq, startSec: r.mulai, durSec: r.dur, state: 'unggah', tries: 0 });
+        r.status = 'diunggah';
+      }
+    });
+    this.pump(); uiq();
+  },
+  pump() { this.pumpU(); this.pumpT(); },
+  async pumpU() {
+    if (this.pu) return;
+    this.pu = true;
+    try {
+      for (;;) {
+        if (!S.token) break;
+        const it = this.items.find(i => i.state === 'antre');
+        if (!it) break;
+        it.state = 'kirim'; uiq();
+        try {
+          const b64 = await blobToB64(new Blob([it.wav], { type: 'audio/wav' }));
+          await api('uploadChunk', { rapatId: it.rapatId, seq: it.seq, startSec: it.startSec, durSec: it.durSec, mime: 'audio/wav', b64: b64 });
+          it.state = 'unggah'; it.wav = null; Store.del(it.rapatId, it.seq); this.setRek(it, 'diunggah');
+        } catch (e) {
+          it.err = e.message;
+          if (e.auth) { it.state = 'antre'; break; }
+          it.tries++;
+          if (it.tries >= 8) { it.state = 'gagalU'; this.setRek(it, 'gagal', e.message); }
+          else { it.state = 'antre'; uiq(); await sleep(Math.min(30000, 2000 * Math.pow(2, it.tries))); }
+        }
+        uiq();
+        this.pumpT();
+      }
+    } finally { this.pu = false; }
+  },
+  async pumpT() {
+    if (this.pt) return;
+    this.pt = true;
+    try {
+      for (;;) {
+        if (!S.token) break;
+        const it = this.items.find(i => i.state === 'unggah');
+        if (!it) break;
+        it.state = 'transkrip'; this.setRek(it, 'proses'); uiq();
+        try {
+          const r = await api('transcribeChunk', { rapatId: it.rapatId, seq: it.seq });
+          it.state = 'selesai'; this.setRek(it, 'selesai', '', r.jumlah);
+          if (it.rapatId === S.rid) { S.seg = null; if (S.R) S.R.perluSusunUlang = !!S.R.adaNotulen; }
+        } catch (e) {
+          if (e.auth) { it.state = 'unggah'; break; }
+          it.tries = (it.tries || 0) + 1;
+          if (e.net && it.tries < 3) { it.state = 'unggah'; await sleep(4000); }
+          else { it.state = 'gagalT'; it.err = e.message; this.setRek(it, 'gagal', e.message); }
+        }
+        uiq();
+      }
+    } finally { this.pt = false; }
+  }
+};
+function qStats() {
+  const o = { total: 0, selesai: 0, proses: 0, gagal: 0 };
+  Object.values(S.REK).forEach(r => {
+    o.total++;
+    if (r.status === 'selesai') o.selesai++;
+    else if (r.status === 'gagal') o.gagal++;
+    else o.proses++;
+  });
+  return o;
+}
+function qSummaryHtml() {
+  const q = qStats();
+  const failed = Object.values(S.REK).filter(r => r.status === 'gagal');
+  return '<div class="stat"><div><b>' + q.total + '</b><span>Potongan</span></div><div><b>' + q.selesai + '</b><span>Selesai</span></div><div><b>' + q.proses + '</b><span>Diproses</span></div><div class="bad"><b>' + q.gagal + '</b><span>Gagal</span></div></div>' +
+    (failed.length ? '<div class="warn red" style="margin-top:10px">' + esc(failed[0].pesan || 'Sebagian potongan gagal diproses.') + '<div style="margin-top:8px"><button class="btn sm" data-act="qRetry">' + ico('refresh') + ' Coba lagi</button></div></div>' : '') +
+    (Store.ok ? '' : '<div class="tiny muted" style="margin-top:8px">Penyimpanan cadangan di perangkat tidak tersedia; jangan menutup halaman sebelum semua potongan terkirim.</div>');
+}
+function uiq() {
+  const b = $('#qsum');
+  if (b && S.view === 'rapat' && S.tab === 'rekam') b.innerHTML = qSummaryHtml();
+}
+ACT.qRetry = () => Q.retryFailed();
+
+/* ---------- mesin perekam ---------- */
+const WORKLET = "class R extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;}process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0;}}}return true;}}registerProcessor('rec-proc',R);";
+const Rec = {
+  state: 'idle', rapatId: null, level: 0, chunker: null, ctx: null, stream: null, node: null, src: null, mute: null,
+  ratio: 1, phase: 0, acc: 0, cnt: 0, t0: 0, pausedMs: 0, pauseAt: 0, gapSec: 0, wake: null, baseSec: 0, seq: 1, samples: 0, timer: null,
+  elapsed() { return this.baseSec + this.samples / SR; },
+  async start(rapatId) {
+    if (this.state !== 'idle') return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Browser ini tidak dapat merekam. Gunakan Chrome di HP, atau pakai "Unggah rekaman".');
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+    } catch (e) {
+      const nm = (e && e.name) || '';
+      const why = nm === 'NotAllowedError' || nm === 'SecurityError' ? 'Izin mikrofon ditolak browser. Ketuk ikon di sebelah kiri alamat (atau titik tiga, Setelan situs), pilih Mikrofon, lalu Izinkan, kemudian muat ulang halaman.'
+        : nm === 'NotFoundError' || nm === 'OverconstrainedError' ? 'Mikrofon tidak ditemukan di perangkat ini.'
+        : nm === 'NotReadableError' || nm === 'AbortError' ? 'Mikrofon sedang dipakai aplikasi lain (mis. WhatsApp atau perekam). Tutup aplikasi itu lalu coba lagi.'
+        : 'Mikrofon tidak dapat diakses.';
+      S.micFail = true;
+      if (typeof renderTabKeep === 'function') setTimeout(renderTabKeep, 0);
+      throw new Error(why + ' Atau pakai tombol "Rekam dengan perekam HP" di bawah. Kode: ' + (nm || 'tidak diketahui'));
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AC();
+    if (this.ctx.state === 'suspended') await this.ctx.resume();
+    this.src = this.ctx.createMediaStreamSource(this.stream);
+    this.ratio = this.ctx.sampleRate / SR; this.phase = 0; this.acc = 0; this.cnt = 0;
+    const info = nextInfo(rapatId);
+    this.seq = info.seq; this.baseSec = info.offset; this.samples = 0; this.gapSec = 0;
+    const tg = chunkTarget();
+    this.chunker = new Chunker(info.offset, tg, tg + 30, c => this.onChunk(c));
+    let ok = false;
+    if (this.ctx.audioWorklet && window.AudioWorkletNode) {
+      try {
+        const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+        await this.ctx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+        this.node = new AudioWorkletNode(this.ctx, 'rec-proc', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 });
+        this.node.port.onmessage = e => this.onAudio(e.data);
+        ok = true;
+      } catch (e) { ok = false; }
+    }
+    if (!ok) {
+      this.node = this.ctx.createScriptProcessor(16384, 1, 1);
+      this.node.onaudioprocess = e => this.onAudio(new Float32Array(e.inputBuffer.getChannelData(0)));
+    }
+    this.mute = this.ctx.createGain(); this.mute.gain.value = 0;
+    this.src.connect(this.node); this.node.connect(this.mute); this.mute.connect(this.ctx.destination);
+    this.rapatId = rapatId; this.state = 'rec'; this.t0 = Date.now(); this.pausedMs = 0;
+    this.wakeOn();
+    this.timer = setInterval(() => this.tick(), 200);
+    renderTabKeep();
+  },
+  async wakeOn() { try { if (navigator.wakeLock && this.state !== 'idle') this.wake = await navigator.wakeLock.request('screen'); } catch (e) { /* tidak didukung */ } },
+  wakeOff() { try { if (this.wake) this.wake.release(); } catch (e) { /* abaikan */ } this.wake = null; },
+  pause() { if (this.state !== 'rec') return; this.state = 'pause'; this.pauseAt = Date.now(); this.level = 0; renderTabKeep(); },
+  resume() { if (this.state !== 'pause') return; this.pausedMs += Date.now() - this.pauseAt; this.state = 'rec'; renderTabKeep(); },
+  stop() {
+    if (this.state === 'idle') return;
+    this.state = 'idle';
+    try { this.chunker.flush(); } catch (e) { /* abaikan */ }
+    clearInterval(this.timer);
+    try { this.node.disconnect(); this.src.disconnect(); this.mute.disconnect(); } catch (e) { /* abaikan */ }
+    try { if (this.node.port) this.node.port.onmessage = null; } catch (e) { /* abaikan */ }
+    try { this.stream.getTracks().forEach(t => t.stop()); } catch (e) { /* abaikan */ }
+    try { this.ctx.close(); } catch (e) { /* abaikan */ }
+    this.wakeOff();
+    this.level = 0;
+    renderTabKeep();
+  },
+  onChunk(c) { Q.add({ rapatId: this.rapatId, seq: this.seq++, startSec: c.startSec, durSec: c.durSec, wav: c.wav }); },
+  onAudio(f32) {
+    if (this.state !== 'rec') return;
+    const out = []; const r = this.ratio;
+    for (let i = 0; i < f32.length; i++) {
+      this.acc += f32[i]; this.cnt++; this.phase += 1;
+      if (this.phase >= r) { this.phase -= r; out.push(this.acc / this.cnt); this.acc = 0; this.cnt = 0; }
+    }
+    if (!out.length) return;
+    const i16 = new Int16Array(out.length); let sum = 0;
+    for (let i = 0; i < out.length; i++) {
+      const v = Math.max(-1, Math.min(1, out[i])); sum += v * v;
+      i16[i] = v < 0 ? v * 32768 : v * 32767;
+    }
+    const rms = Math.sqrt(sum / out.length);
+    this.level = Math.max(this.level * 0.85, Math.min(1, rms * 5));
+    this.samples += out.length;
+    this.chunker.push(i16, rms);
+    const gap = (Date.now() - this.t0 - this.pausedMs) / 1000 - this.samples / SR;
+    if (gap > 5 && Math.round(gap) !== this.gapSec) { if (!this.gapSec) toast('Perekaman sempat terhenti (layar mati atau pindah aplikasi). Jaga layar tetap menyala.', true); this.gapSec = Math.round(gap); }
+  },
+  tick() {
+    const t = $('#recTimer'); if (t) t.textContent = mmss(this.elapsed());
+    const l = $('#recLevel'); if (l) l.style.width = Math.round(this.level * 100) + '%';
+    const b = $('#barT'); if (b) b.textContent = 'Merekam ' + mmss(this.elapsed());
+    const g = $('#recGap'); if (g) g.textContent = this.gapSec ? 'Peringatan: ada jeda rekaman ± ' + this.gapSec + ' detik karena layar mati/berpindah aplikasi.' : '';
+  }
+};
+function renderTabKeep() { if (S.view === 'rapat' && $('#tabc')) { if (S.tab === 'rekam') renderTab(); else { const s = $('#tabsSlot'); if (s) s.innerHTML = tabsHtml(); updateRecBar(); } } }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Rec.state !== 'idle') { if (Rec.ctx && Rec.ctx.state === 'suspended') Rec.ctx.resume(); Rec.wakeOn(); }
+});
+window.addEventListener('beforeunload', e => { if (Rec.state !== 'idle' || Q.pending()) { e.preventDefault(); e.returnValue = ''; return ''; } });
+
+/* ---------- tab Rekam ---------- */
+function tabRekam() {
+  const mine = Rec.state !== 'idle' && Rec.rapatId === S.rid, recOn = mine && Rec.state === 'rec';
+  const total = mine ? Rec.elapsed() : nextInfo(S.rid).offset;
+  const noKey = S.settings && S.settings.keySet === false;
+  return (noKey ? '<div class="warn red"><b>Kunci Gemini belum diisi.</b> Rekaman tetap tersimpan, tetapi transkripsi belum bisa berjalan. Admin dapat mengisinya di Menu → Pengaturan.</div>' : '') +
+    '<div class="card"><div class="recwrap"><div class="small muted">' + (mine ? (recOn ? 'Sedang merekam' : 'Dijeda') : (total ? 'Rekaman sebelumnya ' + mmss(total) : 'Siap merekam')) + '</div>' +
+    '<div class="timer" id="recTimer">' + mmss(total) + '</div>' +
+    '<button class="recbtn ' + (recOn ? 'on' : '') + '" data-act="recToggle" aria-label="' + (mine ? (recOn ? 'Jeda' : 'Lanjutkan') : 'Mulai merekam') + '">' + ico(recOn ? 'pause' : 'mic') + '</button>' +
+    '<div class="small" style="margin-top:8px;font-weight:700">' + (mine ? (recOn ? 'Ketuk untuk jeda' : 'Ketuk untuk melanjutkan') : (total ? 'Ketuk untuk melanjutkan rekaman' : 'Ketuk untuk mulai merekam')) + '</div>' +
+    '<div class="meter"><i id="recLevel"></i></div>' +
+    '<div class="recctl">' + (mine ? '<button class="btn d" data-act="recStop">' + ico('stop') + ' Selesai merekam</button>' : '') + '</div>' +
+    '<div class="tiny" id="recGap" style="color:var(--red);margin-top:8px"></div></div></div>' +
+    '<div class="card"><h3>Status pemrosesan</h3><div id="qsum">' + qSummaryHtml() + '</div></div>' +
+    '<div class="card"><h3>Tips perekaman</h3><ul class="small muted" style="margin:0;padding-left:18px"><li>Letakkan HP di tengah meja dengan mikrofon menghadap peserta.</li><li>Biarkan layar menyala dan aplikasi tetap terbuka selama merekam.</li><li>Rekaman dikirim dan ditranskrip otomatis setiap ±' + Math.round(chunkTarget() / 60) + ' menit, jadi hasil mulai muncul sebelum rapat selesai.</li></ul></div>' +
+    '<div class="card"><h3>Sudah merekam dengan perekam bawaan HP?</h3><div class="small muted" style="margin-bottom:10px">Unggah berkas rekaman (m4a, mp3, wav, ogg, aac). Aplikasi akan memotong dan memprosesnya seperti rekaman langsung.</div>' +
+    '<div class="row" style="flex-wrap:wrap"><label class="btn g" for="audCap">' + ico('mic') + ' Rekam dengan perekam HP</label><label class="btn g" for="audImp">' + ico('upload') + ' Unggah rekaman</label></div>' +
+    '<div class="tiny muted" style="margin-top:8px">Cadangan bila mikrofon browser diblokir: tombol pertama membuka aplikasi perekam bawaan HP; setelah selesai, rekaman otomatis diproses di sini.</div></div>';
+}
+function afterRekam() { Rec.tick(); }
+ACT.recToggle = async () => {
+  if (Rec.state === 'idle') {
+    if (S.settings && S.settings.keySet === false) toast('Peringatan: kunci Gemini belum diisi, transkripsi belum dapat berjalan.', true);
+    await Rec.start(S.rid);
+  } else if (Rec.rapatId !== S.rid) { toast('Rekaman sedang berjalan di rapat lain.', true); }
+  else if (Rec.state === 'rec') Rec.pause(); else Rec.resume();
+};
+ACT.recStop = async () => {
+  if (!(await confirmBox('Akhiri perekaman? Potongan terakhir akan dikirim dan diproses.', 'Ya, selesai'))) return;
+  Rec.stop();
+  toast('Rekaman selesai. Potongan terakhir sedang diproses.');
+};
+
+/* ---------- impor berkas audio ---------- */
+document.addEventListener('change', e => {
+  if (e.target.id === 'audCap') { const f = e.target.files[0]; e.target.value = ''; if (f) importAudioFile(f); }
+  if (e.target.id === 'audImp') { const f = e.target.files[0]; e.target.value = ''; if (f) importAudioFile(f); }
+});
+async function importAudioFile(file) {
+  if (Rec.state !== 'idle') return toast('Hentikan rekaman terlebih dahulu.', true);
+  if (file.size > 60 * 1024 * 1024) return toast('Berkas terlalu besar (maks. 60 MB). Rekam langsung di aplikasi atau potong berkasnya.', true);
+  busy('Membaca berkas audio…'); busySub('Mohon tunggu, berkas sedang didekode.');
+  let ac;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    try { ac = new AC({ sampleRate: SR }); } catch (e) { ac = new AC(); }
+    const ab = await file.arrayBuffer();
+    const buf = await new Promise((res, rej) => { const p = ac.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); });
+    if (buf.duration > 3 * 3600) throw new Error('Durasi lebih dari 3 jam.');
+    const n = buf.length, chs = buf.numberOfChannels, mono = new Float32Array(n);
+    for (let c = 0; c < chs; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / chs; }
+    const ratio = buf.sampleRate / SR, info = nextInfo(S.rid), tg = chunkTarget(), rapatId = S.rid;
+    let seq = info.seq, made = 0;
+    const ch = new Chunker(info.offset, tg, tg + 30, c => { Q.add({ rapatId, seq: seq++, startSec: c.startSec, durSec: c.durSec, wav: c.wav }); made++; });
+    const BLOCK = 1600;                                  // 100 ms
+    const total = Math.floor(n / ratio);
+    let pos = 0;
+    for (let o = 0; o < total; o += BLOCK) {
+      const len = Math.min(BLOCK, total - o), i16 = new Int16Array(len); let sum = 0;
+      for (let k = 0; k < len; k++) {
+        const a = Math.floor((o + k) * ratio), b = Math.max(a + 1, Math.floor((o + k + 1) * ratio));
+        let s = 0, c = 0;
+        for (let j = a; j < b && j < n; j++) { s += mono[j]; c++; }
+        const v = Math.max(-1, Math.min(1, c ? s / c : 0)); sum += v * v;
+        i16[k] = v < 0 ? v * 32768 : v * 32767;
+      }
+      ch.push(i16, Math.sqrt(sum / len));
+      if (++pos % 400 === 0) { busySub('Memotong… ' + Math.round(o / total * 100) + '%'); await sleep(0); }
+    }
+    ch.flush();
+    unbusy();
+    toast(made + ' potongan dibuat dan mulai diproses.');
+    if (S.tab === 'rekam') renderTab();
+  } catch (e) {
+    unbusy();
+    toast('Gagal membaca audio: ' + (e && e.message || 'format tidak didukung') + '. Coba rekam langsung di aplikasi.', true);
+  } finally { try { if (ac) ac.close(); } catch (e) { /* abaikan */ } }
+}
+
+/* =====================================================================
+   Bagian 4: transkrip (penyaringan), notulen (susun & sunting), hasil dokumen, boot
+   ===================================================================== */
+
+/* ---------- TRANSKRIP ---------- */
+const KAT_LBL = { rapat: 'Isi Rapat', sisipan: 'Sisipan', tidak_jelas: 'Tidak jelas' };
+let pendSeg = {};
+function autoH(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+function tabTranskrip() {
+  return '<div class="card"><div class="row sp"><h3 style="margin:0">Transkrip dan penyaringan</h3><button class="btn g sm" data-act="segRefresh">' + ico('refresh') + ' Muat ulang</button></div>' +
+    '<div class="small muted" style="margin:6px 0 10px">AI menandai tiap bagian sebagai <b>Isi Rapat</b> atau <b>Sisipan</b> (obrolan di luar materi). Hanya <b>Isi Rapat</b> yang masuk ke notulen. Ketuk label untuk mengubahnya, ketuk teks untuk mengedit.</div>' +
+    '<div class="chips" id="segChips"></div>' +
+    '<input class="in" placeholder="Cari kata dalam transkrip…" data-on="segQ" value="' + esc(S.segQ) + '">' +
+    '<div class="row" style="margin-top:10px"><button class="btn g sm" data-act="segAdd">' + ico('plus') + ' Tambah catatan manual</button></div></div>' +
+    '<div id="segList"><div class="empty"><div class="spin"></div>Memuat transkrip…</div></div>';
+}
+async function afterTranskrip() {
+  if (!S.seg) {
+    try { const r = await api('getTranskrip', { rapatId: S.rid }); S.seg = r.segmen; }
+    catch (e) { const l = $('#segList'); if (l) l.innerHTML = '<div class="warn red">' + esc(e.message) + '</div>'; return; }
+  }
+  renderSeg();
+}
+function segCounts() {
+  const c = { semua: 0, rapat: 0, sisipan: 0, tidak_jelas: 0 };
+  (S.seg || []).forEach(g => { c.semua++; c[g.kat] = (c[g.kat] || 0) + 1; });
+  return c;
+}
+function renderSeg() {
+  const list = $('#segList'); if (!list || !S.seg) return;
+  const c = segCounts(), q = (S.segQ || '').toLowerCase();
+  $('#segChips').innerHTML = [['semua', 'Semua'], ['rapat', 'Isi Rapat'], ['sisipan', 'Sisipan'], ['tidak_jelas', 'Tidak jelas']]
+    .map(f => '<button class="fchip ' + (S.segFilter === f[0] ? 'on' : '') + '" data-act="segFilter" data-f="' + f[0] + '">' + f[1] + ' (' + (c[f[0]] || 0) + ')</button>').join('');
+  const rows = S.seg.filter(g => (S.segFilter === 'semua' || g.kat === S.segFilter) && (!q || (g.txt + ' ' + g.spk).toLowerCase().includes(q)));
+  if (!rows.length) {
+    list.innerHTML = '<div class="empty">' + ico('list') + '<div><b>' + (S.seg.length ? 'Tidak ada segmen pada filter ini' : 'Belum ada transkrip') + '</b></div><div class="small">' +
+      (S.seg.length ? '' : 'Transkrip muncul di sini setelah potongan rekaman selesai diproses (tab Rekam).') + '</div></div>';
+    return;
+  }
+  const show = rows.slice(0, S.segLimit);
+  list.innerHTML = show.map(g => '<div class="seg ' + esc(g.kat) + '" data-sid="' + esc(g.id) + '"><div class="h"><span class="t">' + mmss(g.t) + '</span>' +
+    '<button class="spk" data-act="renameSpk" data-spk="' + esc(g.spk) + '">' + esc(g.spk) + '</button>' +
+    '<button class="kat" data-act="togKat" data-id="' + esc(g.id) + '">' + esc(KAT_LBL[g.kat] || g.kat) + '</button>' +
+    '<div class="sa"><button data-act="segAdd" data-id="' + esc(g.id) + '" aria-label="Sisipkan catatan di bawah">' + ico('plus2') + '</button><button data-act="delSeg" data-id="' + esc(g.id) + '" aria-label="Hapus segmen">' + ico('trash') + '</button></div></div>' +
+    '<textarea rows="1" data-on="segTxt" data-id="' + esc(g.id) + '">' + esc(g.txt) + '</textarea>' +
+    (g.kat === 'sisipan' && g.jns ? '<div class="why">Alasan: ' + esc(g.jns) + '</div>' : '') + '</div>').join('') +
+    (rows.length > show.length ? '<button class="btn g block" data-act="segMore">Tampilkan ' + Math.min(120, rows.length - show.length) + ' berikutnya (' + (rows.length - show.length) + ' tersisa)</button>' : '');
+  $$('#segList textarea').forEach(autoH);
+}
+function queueSeg(id, patch) { pendSeg[id] = Object.assign(pendSeg[id] || {}, patch); flushSegSoon(); }
+const flushSegSoon = debounce(() => flushSeg(), 600);
+function flushSeg() {
+  const ids = Object.keys(pendSeg);
+  if (!ids.length) return Promise.resolve();
+  const ch = ids.map(id => Object.assign({ id: id }, pendSeg[id]));
+  pendSeg = {};
+  if (S.R && S.R.adaNotulen) S.R.perluSusunUlang = true;
+  return api('saveSegmen', { rapatId: S.rid, perubahan: ch }).catch(e => { toast('Perubahan transkrip gagal disimpan: ' + e.message, true); });
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.on === 'segTxt') {
+    autoH(t);
+    const g = S.seg.find(x => x.id === t.dataset.id); if (g) g.txt = t.value;
+    queueSeg(t.dataset.id, { txt: t.value });
+  }
+  if (t.dataset && t.dataset.on === 'segQ') { S.segQ = t.value; S.segLimit = 120; renderSeg(); }
+  if (t.classList && t.classList.contains('grow')) autoH(t);
+});
+ACT.segFilter = el => { S.segFilter = el.dataset.f; S.segLimit = 120; renderSeg(); };
+ACT.segMore = () => { S.segLimit += 120; renderSeg(); };
+ACT.segRefresh = async () => { await flushSeg(); S.seg = null; await afterTranskrip(); toast('Transkrip dimuat ulang.'); };
+ACT.togKat = el => {
+  const g = S.seg.find(x => x.id === el.dataset.id); if (!g) return;
+  g.kat = g.kat === 'rapat' ? 'sisipan' : (g.kat === 'sisipan' ? 'tidak_jelas' : 'rapat');
+  queueSeg(g.id, { kat: g.kat }); renderSeg();
+};
+ACT.renameSpk = async el => {
+  const dari = el.dataset.spk;
+  const v = await promptBox('Ganti nama pembicara', [{ id: 'n', label: 'Semua segmen "' + dari + '" akan diganti menjadi', value: dari }], 'Ganti');
+  if (!v || !v.n.trim() || v.n.trim() === dari) return;
+  await flushSeg();
+  busy('Mengganti nama…');
+  try {
+    const n = await api('renamePembicara', { rapatId: S.rid, dari: dari, ke: v.n.trim() });
+    S.seg.forEach(g => { if (g.spk === dari) g.spk = v.n.trim(); });
+    if (S.R.adaNotulen) S.R.perluSusunUlang = true;
+    unbusy(); renderSeg(); toast(n + ' segmen diperbarui.');
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+ACT.delSeg = async el => {
+  if (!(await confirmBox('Hapus segmen ini dari transkrip?', 'Hapus', true))) return;
+  queueSeg(el.dataset.id, { hapus: true });
+  S.seg = S.seg.filter(g => g.id !== el.dataset.id); renderSeg();
+};
+ACT.segAdd = async el => {
+  const v = await promptBox('Tambah catatan manual', [{ id: 's', label: 'Pembicara / sumber', value: 'Notulis' }, { id: 't', label: 'Isi catatan', area: true }], 'Tambah');
+  if (!v || !v.t.trim()) return;
+  await flushSeg();
+  busy('Menyimpan…');
+  try {
+    const g = await api('tambahSegmen', { rapatId: S.rid, setelahId: el.dataset.id || '', spk: v.s, txt: v.t, kat: 'rapat' });
+    const i = el.dataset.id ? S.seg.findIndex(x => x.id === el.dataset.id) : -1;
+    S.seg.splice(i >= 0 ? i + 1 : S.seg.length, 0, g);
+    if (S.R.adaNotulen) S.R.perluSusunUlang = true;
+    unbusy(); renderSeg(); toast('Catatan ditambahkan.');
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+setInterval(async () => {
+  if (S.view !== 'rapat' || S.tab !== 'transkrip' || !S.token) return;
+  const ae = document.activeElement;
+  if (ae && ae.tagName === 'TEXTAREA') return;
+  if (Object.keys(pendSeg).length) return;
+  if (qStats().proses > 0 || Rec.state !== 'idle') {
+    try { const r = await api('getTranskrip', { rapatId: S.rid }); if (S.tab === 'transkrip' && !Object.keys(pendSeg).length) { S.seg = r.segmen; renderSeg(); } } catch (e) { /* abaikan */ }
+  }
+}, 15000);
+
+/* ---------- NOTULEN ---------- */
+function tabNotulen() {
+  const R = S.R;
+  if (!R.adaNotulen) {
+    const q = qStats();
+    return '<div class="card"><h3>Susun notulen</h3><div class="small muted" style="margin-bottom:10px">Notulen disusun dari bagian transkrip yang bertanda <b>Isi Rapat</b>, dikelompokkan per agenda dengan bahasa baku. Periksa dulu tab Transkrip agar sisipan dan kesalahan dengar sudah dibereskan.</div>' +
+      (q.proses ? '<div class="warn">Masih ada ' + q.proses + ' potongan rekaman yang sedang diproses. Tunggu selesai agar notulen lengkap.</div>' : '') +
+      (q.gagal ? '<div class="warn red">Ada ' + q.gagal + ' potongan yang gagal. Buka tab Rekam lalu tekan Coba lagi.</div>' : '') +
+      (!q.total ? '<div class="warn">Belum ada rekaman. Anda masih dapat menyusun notulen dari catatan manual di tab Transkrip.</div>' : '') +
+      '<button class="btn block" data-act="susun">' + ico('doc') + ' Susun notulen sekarang</button></div>';
+  }
+  if (!S.notulen) return '<div class="empty"><div class="spin"></div>Memuat notulen…</div>';
+  const n = S.notulen;
+  const ta = (cls, val, rows, ph) => '<textarea class="in grow ' + cls + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph || '') + '">' + esc(val) + '</textarea>';
+  const pend = b => (b.pendapat || []).map(x => (x.nama ? x.nama + ': ' : '') + x.isi).join('\n');
+  return (R.perluSusunUlang ? '<div class="warn"><b>Transkrip berubah</b> setelah notulen ini disusun. Tekan "Susun ulang" agar perubahan masuk (hasil sunting manual akan tertimpa).</div>' : '') +
+    '<div class="card"><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="simpanNotulen">' + ico('check') + ' Simpan perubahan</button><button class="btn g sm" data-act="susun">' + ico('refresh') + ' Susun ulang</button></div>' +
+    '<div class="hint">Sunting teks di bawah bila perlu. Pisahkan paragraf dengan satu baris kosong.</div></div>' +
+    '<div class="sec"><h4>Ringkasan rapat</h4>' + ta('n-ring', n.ringkasan, 4) + '</div>' +
+    '<div class="sec"><h4>Pembukaan</h4>' + ta('n-buka', (n.pembukaan || []).join('\n\n'), 3) + '</div>' +
+    (n.bagian || []).map((b, i) => '<div class="sec bagian"><div class="row sp"><h4 style="margin:0">Pembahasan ' + String.fromCharCode(65 + i % 26) + '</h4><button class="btn d sm" data-act="hapusBagian" data-i="' + i + '">Hapus</button></div>' +
+      '<div class="fld" style="margin-top:8px"><label>Judul</label><input class="in b-judul" value="' + esc(b.judul) + '"></div>' +
+      '<div class="fld"><label>Uraian</label>' + ta('b-uraian', (b.uraian || []).join('\n\n'), 6) + '</div>' +
+      '<div class="fld"><label>Pendapat dan tanggapan (satu per baris: Nama: isi)</label>' + ta('b-pend', pend(b), 3) + '</div>' +
+      '<div class="fld" style="margin:0"><label>Kesimpulan</label>' + ta('b-kes', b.kesimpulan, 2) + '</div></div>').join('') +
+    '<button class="btn g block" style="margin-bottom:12px" data-act="tambahBagian">' + ico('plus') + ' Tambah pembahasan</button>' +
+    '<div class="sec"><h4>Keputusan dan kesepakatan (satu per baris)</h4>' + ta('n-kep', (n.keputusan || []).join('\n'), 4) + '</div>' +
+    '<div class="sec"><h4>Tindak lanjut</h4><div id="tindakBox">' + (n.tindak || []).map(tindakRow).join('') + '</div><button class="btn g sm" data-act="tambahTindak">' + ico('plus') + ' Tambah tindak lanjut</button></div>' +
+    '<div class="sec"><h4>Penutup</h4>' + ta('n-tut', (n.penutup || []).join('\n\n'), 3) + '</div>' +
+    '<button class="btn block" data-act="simpanNotulen">' + ico('check') + ' Simpan perubahan</button>';
+}
+function tindakRow(t) {
+  return '<div class="trow"><textarea class="in grow t-keg" rows="2" placeholder="Kegiatan">' + esc(t.kegiatan) + '</textarea>' +
+    '<div class="two"><input class="in t-pj" placeholder="Penanggung jawab" value="' + esc(t.pj) + '"><input class="in t-tg" placeholder="Batas waktu" value="' + esc(t.tenggat) + '"></div>' +
+    '<button class="btn d sm" data-act="hapusTindak" style="justify-self:start">Hapus</button></div>';
+}
+async function afterNotulen() {
+  if (S.R.adaNotulen && !S.notulen) {
+    try { S.notulen = await api('getNotulen', { rapatId: S.rid }); if (S.tab === 'notulen') renderTab(); }
+    catch (e) { toast(e.message, true); }
+  }
+  $$('#tabc textarea.grow').forEach(autoH);
+}
+const paras = s => String(s || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+function collectNotulen() {
+  const box = $('#tabc'), v = sel => { const e = $(sel, box); return e ? e.value : ''; };
+  return {
+    ringkasan: v('.n-ring').trim(), pembukaan: paras(v('.n-buka')),
+    bagian: $$('.bagian', box).map(b => ({
+      judul: $('.b-judul', b).value.trim(), uraian: paras($('.b-uraian', b).value),
+      pendapat: lines($('.b-pend', b).value).map(l => { const i = l.indexOf(': '); return (i > 0 && i < 80) ? { nama: l.slice(0, i), isi: l.slice(i + 2) } : { nama: '', isi: l }; }),
+      kesimpulan: $('.b-kes', b).value.trim()
+    })),
+    keputusan: lines(v('.n-kep')),
+    tindak: $$('.trow', box).map(r => ({ kegiatan: $('.t-keg', r).value.trim(), pj: $('.t-pj', r).value.trim(), tenggat: $('.t-tg', r).value.trim() })).filter(t => t.kegiatan),
+    penutup: paras(v('.n-tut'))
+  };
+}
+ACT.simpanNotulen = async () => {
+  const n = collectNotulen();
+  busy('Menyimpan notulen…');
+  try { await api('saveNotulen', { rapatId: S.rid, notulen: n }); S.notulen = n; unbusy(); toast('Notulen tersimpan.'); }
+  catch (e) { unbusy(); toast(e.message, true); }
+};
+ACT.tambahBagian = () => { S.notulen = collectNotulen(); S.notulen.bagian.push({ judul: 'Pembahasan baru', uraian: [], pendapat: [], kesimpulan: '' }); renderTab(); };
+ACT.hapusBagian = async el => {
+  if (!(await confirmBox('Hapus bagian pembahasan ini dari notulen?', 'Hapus', true))) return;
+  S.notulen = collectNotulen(); S.notulen.bagian.splice(+el.dataset.i, 1); renderTab();
+};
+ACT.tambahTindak = () => { S.notulen = collectNotulen(); S.notulen.tindak.push({ kegiatan: '', pj: '', tenggat: '' }); const b = $('#tindakBox'); b.insertAdjacentHTML('beforeend', tindakRow({ kegiatan: '', pj: '', tenggat: '' })); };
+ACT.hapusTindak = el => { el.closest('.trow').remove(); };
+
+/* penyusunan bertahap */
+function susunUI(err) {
+  const s = S.susun, steps = [];
+  steps.push({ t: 'Menyusun kerangka pembahasan', st: s.stage === 'outline' ? 'cur' : 'done' });
+  (s.judul || []).forEach((j, i) => steps.push({ t: j, st: s.stage === 'outline' ? '' : (s.stage !== 'bagian' || i < s.i ? 'done' : (i === s.i ? 'cur' : '')) }));
+  steps.push({ t: 'Menyusun ringkasan', st: s.stage === 'ringkasan' ? 'cur' : '' });
+  if (err) { const c = steps.find(x => x.st === 'cur'); if (c) c.st = 'err'; }
+  const total = steps.length, done = steps.filter(x => x.st === 'done').length;
+  const html = '<h3>Menyusun notulen</h3><div class="prog"><i style="width:' + Math.round(done / total * 100) + '%"></i></div>' +
+    '<ul class="steps">' + steps.map(x => '<li class="' + x.st + '">' + (x.st === 'done' ? ico('check') : (x.st === 'cur' ? '<span class="spin" style="width:18px;height:18px;border-width:3px;margin:0"></span>' : (x.st === 'err' ? ico('x') : '<span style="width:20px"></span>'))) + '<span>' + esc(x.t) + '</span></li>').join('') + '</ul>' +
+    (err ? '<div class="warn red" style="margin-top:12px">' + esc(err) + '</div><div class="acts"><button class="btn g" id="sTutup">Tutup</button><button class="btn" id="sLanjut">Lanjutkan</button></div>' : '<div class="tiny muted" style="margin-top:12px">Proses ini bisa memakan beberapa menit untuk rapat panjang. Jangan tutup halaman.</div>');
+  dialog(html, { lock: true, noFocus: true });
+  if (err) { $('#sTutup').onclick = () => { closeDialog(); S.susun = null; }; $('#sLanjut').onclick = () => jalankanSusun(false); }
+}
+async function jalankanSusun(baru) {
+  if (baru) S.susun = { stage: 'outline', i: 0, n: 0, judul: [] };
+  const s = S.susun, rid = S.rid;
+  try {
+    if (s.stage === 'outline') {
+      susunUI();
+      const o = await retry(() => api('susunNotulen', { rapatId: rid, langkah: 'outline' }), 2);
+      s.n = o.jumlah; s.judul = o.judul; s.stage = 'bagian'; s.i = 0;
+    }
+    while (s.stage === 'bagian' && s.i < s.n) {
+      susunUI();
+      await retry(() => api('susunNotulen', { rapatId: rid, langkah: 'bagian', i: s.i }), 2);
+      s.i++;
+    }
+    s.stage = 'ringkasan'; susunUI();
+    await retry(() => api('susunNotulen', { rapatId: rid, langkah: 'ringkasan' }), 2);
+    S.susun = null; closeDialog();
+    const r = await api('getRapat', { id: rid });
+    S.R = r.rapat; S.notulen = null;
+    toast('Notulen selesai disusun. Silakan periksa dan sunting.');
+    renderTab();
+  } catch (e) { susunUI(e.message || 'Terjadi kesalahan.'); }
+}
+ACT.susun = async () => {
+  await flushSeg();
+  const q = qStats();
+  if (q.proses && !(await confirmBox('Masih ada ' + q.proses + ' potongan rekaman yang diproses. Notulen mungkin belum lengkap. Tetap susun sekarang?', 'Tetap susun'))) return;
+  if (S.R.adaNotulen && !(await confirmBox('Notulen yang ada (termasuk hasil sunting manual) akan diganti dengan hasil susunan baru. Lanjutkan?', 'Ya, susun ulang'))) return;
+  if (Rec.state !== 'idle') return toast('Hentikan rekaman terlebih dahulu.', true);
+  jalankanSusun(true);
+};
+
+/* ---------- HASIL ---------- */
+function tabHasil() {
+  const R = S.R, c = countP();
+  const item = (ok, t) => '<div class="row" style="padding:6px 0;align-items:flex-start"><span style="color:' + (ok ? 'var(--g7)' : 'var(--amber)') + '">' + ico(ok ? 'check' : 'x') + '</span><span class="small">' + t + '</span></div>';
+  return '<div class="card"><h3>Pemeriksaan sebelum membuat dokumen</h3>' +
+    item(R.adaNotulen && !R.perluSusunUlang, R.adaNotulen ? (R.perluSusunUlang ? 'Transkrip berubah setelah notulen disusun — pertimbangkan Susun ulang.' : 'Notulen sudah tersusun.') : 'Notulen belum disusun (tab Notulen).') +
+    item(S.P.length > 0 && c.belum === 0, S.P.length ? (c.belum ? c.belum + ' peserta belum ditandai kehadirannya; akan tercetak "Tanpa Keterangan".' : 'Kehadiran semua peserta sudah ditandai (' + c.hadir + ' hadir dari ' + S.P.length + ').') : 'Daftar peserta kosong.') +
+    item(S.F.length > 0, S.F.length ? S.F.length + ' foto kegiatan akan dilampirkan.' : 'Belum ada foto kegiatan (opsional).') +
+    item(!!R.pimpinan && !!R.notulis, 'Penandatangan: ' + esc(R.pimpinan || '—') + ' (pimpinan) dan ' + esc(R.notulis || '—') + ' (notulis).') + '</div>' +
+    '<div class="card"><h3>Isi dokumen</h3>' +
+    '<label class="row" style="padding:6px 0"><input type="checkbox" id="o_foto" ' + (S.F.length ? 'checked' : 'disabled') + '> <span>Lampirkan dokumentasi foto</span></label>' +
+    '<label class="row" style="padding:6px 0"><input type="checkbox" id="o_sis"> <span>Lampirkan catatan di luar materi rapat (sisipan)</span></label>' +
+    '<label class="row" style="padding:6px 0"><input type="checkbox" id="o_trk"> <span>Lampirkan transkrip lengkap isi rapat</span></label>' +
+    '<button class="btn block" style="margin-top:10px" data-act="buatDok" ' + (R.adaNotulen ? '' : 'disabled') + '>' + ico('file') + ' Buat dokumen (DOCX + PDF)</button>' +
+    '<div class="hint">Format A4 potret, huruf Times New Roman 12, kop sesuai Pengaturan, nomor halaman otomatis.</div></div>' +
+    '<div id="hasilBox">' + hasilBox() + '</div>';
+}
+function hasilBox() {
+  const R = S.R;
+  if (!R.adaDokumen && !R.docWaktu) return '';
+  const w = R.docWaktu ? new Date(R.docWaktu).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) : '';
+  return '<div class="card"><h3>Dokumen terakhir</h3><div class="small muted" style="margin-bottom:10px">Dibuat ' + esc(w) + '</div>' +
+    '<div class="row" style="flex-wrap:wrap"><button class="btn" data-act="dl" data-k="docx">' + ico('download') + ' Unduh DOCX</button>' +
+    (R.adaDokumen ? '<button class="btn" data-act="dl" data-k="pdf">' + ico('download') + ' Unduh PDF</button>' : '<span class="small" style="color:var(--red)">PDF belum tersedia</span>') + '</div></div>';
+}
+function afterHasil() { /* tidak ada */ }
+ACT.buatDok = async () => {
+  const c = countP();
+  if (c.belum && !(await confirmBox(c.belum + ' peserta belum ditandai kehadirannya dan akan tercetak "Tanpa Keterangan". Tetap buat dokumen?', 'Tetap buat'))) return;
+  if (S.R.perluSusunUlang && !(await confirmBox('Transkrip berubah setelah notulen disusun. Dokumen akan dibuat dari notulen saat ini. Lanjutkan?', 'Lanjutkan'))) return;
+  const opsi = { foto: !!($('#o_foto') && $('#o_foto').checked), sisipan: $('#o_sis').checked, transkrip: $('#o_trk').checked };
+  busy('Membuat dokumen…'); busySub('Menyusun DOCX dan mengonversi ke PDF. Bisa sampai 1–2 menit bila foto banyak.');
+  try {
+    const r = await api('buatDokumen', { rapatId: S.rid, opsi: opsi });
+    const g = await api('getRapat', { id: S.rid });
+    S.R = g.rapat;
+    unbusy();
+    if (S.tab === 'hasil') $('#hasilBox').innerHTML = hasilBox();
+    toast(r.pdf ? 'Dokumen berhasil dibuat.' : (r.pesan || 'DOCX dibuat, PDF gagal.'), !r.pdf);
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+ACT.dl = async el => {
+  busy('Menyiapkan unduhan…');
+  try {
+    const f = await api('downloadFile', { rapatId: S.rid, jenis: el.dataset.k });
+    const bin = atob(f.b64), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([arr], { type: f.mime }));
+    const a = document.createElement('a');
+    a.href = url; a.download = f.nama; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    unbusy(); toast('Unduhan dimulai: ' + f.nama);
+  } catch (e) { unbusy(); toast(e.message, true); }
+};
+
+/* ---------- BOOT ---------- */
+async function boot() {
+  if (!IN_GAS && !apiUrl()) return go('connect');
+  try {
+    const b = await api('bootstrap');
+    S.lembaga = b.lembaga || S.lembaga;
+    if (b.needSetup) return go('setup');
+  } catch (e) { if (e.noUrl || e.net) { S.connMsg = e.message; return go('connect'); } return go('login', { loginMsg: e.message }); }
+  const tk = load('tk');
+  if (tk) {
+    S.token = tk;
+    try {
+      const me = await api('me');
+      S.user = { username: me.username, nama: me.nama, role: me.role };
+      try { S.settings = await api('getSettings'); } catch (e) { /* tidak fatal */ }
+      return loadHome();
+    } catch (e) { S.token = null; store('tk', null); }
+  }
+  go('login');
+}
+boot();
+
+</script>
+</body>
+</html>
